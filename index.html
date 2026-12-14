@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>IELTS Advantage SRS Master — Lặp Lại Ngắt Quãng 3 Bộ Sách</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'pop': 'pop 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+            'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-4px)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.94)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            shake: {
+              '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+              '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+              '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+              '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .glass-card {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+    #confetti-canvas {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 min-h-screen transition-colors duration-300 pb-24 md:pb-10">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP GAMIFIED HUD HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0B1120]/85 glass-card">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-500 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-indigo-500/25">
+          IA
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-sm sm:text-base tracking-tight leading-none">IELTS Advantage SRS</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">Band 6.0+</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5" id="exam-countdown-text">Mục tiêu thi: 23/01/2027</p>
+        </div>
+      </div>
+
+      <!-- Gamification Pills -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Streak -->
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400 text-xs font-bold" title="Chuỗi ngày học liên tục">
+          <span class="animate-float inline-block">🔥</span>
+          <span id="hud-streak">1</span>
+        </div>
+
+        <!-- XP / Level -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-bold" title="Điểm kinh nghiệm tích lũy">
+          <span>⚡</span>
+          <span id="hud-xp">0 XP</span>
+        </div>
+
+        <!-- 15-min Focus Timer -->
+        <button onclick="toggleTimer()" id="timer-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-xs font-mono font-bold transition" title="Đồng hồ tập trung 15 phút (Bấm để bật/tạm dừng)">
+          <span>⏱️</span>
+          <span id="hud-timer">15:00</span>
+        </button>
+
+        <!-- Cloud Sync Status Pill -->
+        <button onclick="openSyncModal()" id="cloud-sync-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 text-sky-600 dark:text-sky-300 text-xs font-bold transition" title="Đồng bộ đám mây tự động qua Cloudflare KV">
+          <span id="cloud-sync-icon">☁️</span>
+          <span id="cloud-sync-label" class="hidden sm:inline">Cloud Sync</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button onclick="toggleSound()" id="sound-btn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bật/Tắt âm thanh">
+          🔊
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" id="theme-btn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Đổi giao diện Sáng / Tối">
+          ☀️
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Nav Tabs -->
+    <div class="hidden md:block border-t border-slate-200/60 dark:border-slate-800/60">
+      <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+        <nav class="flex gap-1 py-1.5">
+          <button onclick="switchTab('study')" data-tab="study" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+            🎯 Ôn Tập Hôm Nay <span id="nav-due-badge" class="px-2 py-0.5 text-xs rounded-full bg-rose-500 text-white">0</span>
+          </button>
+          <button onclick="switchTab('units')" data-tab="units" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+            📚 Tiến Độ 3 Bộ Sách
+          </button>
+          <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+            🗂️ Kho Từ Vựng & JSON
+          </button>
+          <button onclick="switchTab('stats')" data-tab="stats" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+            📊 Thống Kê SRS
+          </button>
+        </nav>
+
+        <!-- Voice Accent Selector -->
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-400">Giọng đọc:</span>
+          <select id="voice-accent" onchange="saveSettings()" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 font-semibold focus:outline-none">
+            <option value="en-GB">🇬🇧 Anh - Anh (UK)</option>
+            <option value="en-US">🇺🇸 Anh - Mỹ (US)</option>
+          </select>
+          <select id="voice-rate" onchange="saveSettings()" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 font-semibold focus:outline-none">
+            <option value="1">1.0x</option>
+            <option value="0.8">0.8x Chậm</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-5xl mx-auto px-4 pt-5">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: STUDY & SPACED REPETITION ARENA                              -->
+    <!-- =================================================================== -->
+    <section id="tab-study" class="space-y-5">
+      <!-- Daily Progress & Mission Banner -->
+      <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 text-white shadow-xl shadow-indigo-500/15 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-200">
+              <span>🚀 Nhiệm vụ Lặp lại ngắt quãng</span>
+              <span>•</span>
+              <span id="combo-badge" class="hidden bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full font-extrabold">🔥 Combo x2</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1" id="study-mission-title">Sẵn sàng chinh phục từ vựng hôm nay!</h2>
+            <p class="text-xs sm:text-sm text-indigo-100 mt-0.5" id="study-mission-sub">Học theo cụm nghĩa (Collocation & Paraphrase) — Nói không với học vẹt từ đơn lẻ.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="bg-white/15 backdrop-blur-md rounded-xl px-3.5 py-2 text-center border border-white/20">
+              <div class="text-xl font-extrabold leading-none" id="stat-due-today">0</div>
+              <div class="text-[11px] text-indigo-100 mt-1">Đến hạn ôn</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md rounded-xl px-3.5 py-2 text-center border border-white/20">
+              <div class="text-xl font-extrabold leading-none" id="stat-done-today">0/20</div>
+              <div class="text-[11px] text-indigo-100 mt-1">Mục tiêu ngày</div>
+            </div>
+          </div>
+        </div>
+        <!-- Daily Goal Progress Bar -->
+        <div class="mt-4">
+          <div class="w-full h-2 bg-black/25 rounded-full overflow-hidden">
+            <div id="daily-goal-bar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selector & Queue Source Filter -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <!-- 4 Learning Modes -->
+        <div class="grid grid-cols-2 sm:flex gap-1.5 bg-slate-200/70 dark:bg-slate-800/80 p-1.5 rounded-2xl">
+          <button onclick="setStudyMode('mix')" data-mode="mix" class="mode-btn px-3 py-2 rounded-xl text-xs font-bold transition">🎲 Trộn 4 Dạng</button>
+          <button onclick="setStudyMode('flashcard')" data-mode="flashcard" class="mode-btn px-3 py-2 rounded-xl text-xs font-bold transition">🃏 Lật Thẻ</button>
+          <button onclick="setStudyMode('cloze')" data-mode="cloze" class="mode-btn px-3 py-2 rounded-xl text-xs font-bold transition">✍️ Điền Cụm Từ</button>
+          <button onclick="setStudyMode('quiz')" data-mode="quiz" class="mode-btn px-3 py-2 rounded-xl text-xs font-bold transition">⚡ Quiz 4 Chọn</button>
+          <button onclick="setStudyMode('dictation')" data-mode="dictation" class="mode-btn col-span-2 sm:col-span-1 px-3 py-2 rounded-xl text-xs font-bold transition">🎧 Nghe Chép</button>
+        </div>
+
+        <!-- Queue Filter -->
+        <div class="flex items-center gap-2">
+          <select id="study-queue-filter" onchange="buildStudyQueue(true)" class="w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none">
+            <option value="due">📅 Từ đến hạn + Unit đang học</option>
+            <option value="writing">✍️ Chỉ sách Writing Skills</option>
+            <option value="reading">📖 Chỉ sách Reading Skills</option>
+            <option value="speaking">🎙️ Chỉ sách Speaking & Listening</option>
+            <option value="hard">🔴 Từ hay quên / Mốc D1</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ACTIVE STUDY ARENA CARD -->
+      <div id="study-arena" class="min-h-[380px] flex flex-col justify-between">
+        <!-- Dynamically rendered card UI -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 3 BOOKS UNIT-BY-UNIT ROADMAP                                 -->
+    <!-- =================================================================== -->
+    <section id="tab-units" class="hidden space-y-5">
+      <!-- Book Switcher Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button onclick="selectBook('writing')" id="book-card-writing" class="book-selector text-left p-4 rounded-2xl border-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Cuốn 1 • 9 Units</span>
+            <span class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400" id="book-pct-writing">0%</span>
+          </div>
+          <h3 class="font-extrabold text-base mt-2.5">IELTS Advantage Writing Skills</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Task 2 Essays (Units 1–6) & Task 1 Graphs/Maps (Units 7–9)</p>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-3 overflow-hidden">
+            <div id="book-bar-writing" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+        </button>
+
+        <button onclick="selectBook('reading')" id="book-card-reading" class="book-selector text-left p-4 rounded-2xl border-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Cuốn 2 • 10 Units</span>
+            <span class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400" id="book-pct-reading">0%</span>
+          </div>
+          <h3 class="font-extrabold text-base mt-2.5">IELTS Advantage Reading Skills</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Spotlight, Vocabulary Builder, Paraphrase & Reading Passages</p>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-3 overflow-hidden">
+            <div id="book-bar-reading" class="h-full bg-indigo-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+        </button>
+
+        <button onclick="selectBook('speaking')" id="book-card-speaking" class="book-selector text-left p-4 rounded-2xl border-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-500/15 text-amber-600 dark:text-amber-400">Cuốn 3 • 9 Units</span>
+            <span class="text-sm font-extrabold text-amber-600 dark:text-amber-400" id="book-pct-speaking">0%</span>
+          </div>
+          <h3 class="font-extrabold text-base mt-2.5">Speaking & Listening Skills</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Speaking Parts 1–3 (Units 1–7) & Listening Sections 1–4 (Units 8–9)</p>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-3 overflow-hidden">
+            <div id="book-bar-speaking" class="h-full bg-amber-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Unit List for Selected Book -->
+      <div id="units-list-container" class="space-y-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: SEARCHABLE VOCABULARY VAULT & JSON SYNC                      -->
+    <!-- =================================================================== -->
+    <section id="tab-vault" class="hidden space-y-5">
+      <!-- Top Controls & Import/Export -->
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-base">🗂️ Kho Từ Vựng Toàn Diện (3 Bộ Sách)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tra cứu theo mục Spotlight, Word-building, Paraphrase, Bài mẫu hoặc nạp thêm JSON từ Gem.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openAddModal()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow-sm">
+              + Thêm Cụm Từ
+            </button>
+            <button onclick="openJsonModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm">
+              ⇄ Import / Export JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 pt-2">
+          <input type="text" id="vault-search" oninput="renderVault()" placeholder="🔍 Tìm cụm từ, nghĩa, paraphrase..." class="sm:col-span-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <select id="vault-cat-filter" onchange="renderVault()" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none">
+            <option value="all">Tất cả 4 mục</option>
+            <option value="Spotlight">✨ Spotlight</option>
+            <option value="Word-building">🧱 Word-building</option>
+            <option value="Paraphrase">🔄 Paraphrase</option>
+            <option value="Bài mẫu">📝 Bài mẫu / Audio</option>
+          </select>
+          <select id="vault-status-filter" onchange="renderVault()" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none">
+            <option value="all">Mọi trạng thái SRS</option>
+            <option value="new">🆕 Chưa nạp (New)</option>
+            <option value="D1">🔴 Mốc D1 (Mới nạp)</option>
+            <option value="D3">🟡 Mốc D3</option>
+            <option value="D7">🔵 Mốc D7</option>
+            <option value="D21">🟣 Mốc D21</option>
+            <option value="Mastered">🟢 Đã thuộc (Mastered)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Vault Cards List -->
+      <div id="vault-count-label" class="text-xs font-bold text-slate-500 dark:text-slate-400 px-1"></div>
+      <div id="vault-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: SRS ANALYTICS & RETENTION STATS                              -->
+    <!-- =================================================================== -->
+    <section id="tab-stats" class="hidden space-y-5">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Tổng kho từ vựng</div>
+          <div class="text-2xl font-extrabold mt-1" id="an-total">0</div>
+          <div class="text-[11px] text-indigo-500 font-semibold mt-1">3 cuốn IELTS Advantage</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Đã nạp vào SRS</div>
+          <div class="text-2xl font-extrabold mt-1 text-amber-500" id="an-active">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Đang theo lịch D1→D21</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Đã thuộc (Mastered)</div>
+          <div class="text-2xl font-extrabold mt-1 text-emerald-500" id="an-mastered">0</div>
+          <div class="text-[11px] text-emerald-500 font-semibold mt-1">Vượt qua mốc D21</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Tổng lượt ôn tập</div>
+          <div class="text-2xl font-extrabold mt-1 text-purple-500" id="an-reviews">0</div>
+          <div class="text-[11px] text-slate-400 mt-1" id="an-accuracy">Độ chính xác: 100%</div>
+        </div>
+      </div>
+
+      <!-- SRS Stage Distribution -->
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-extrabold text-base">📈 Phân Bổ Trí Nhớ Ngắt Quãng (D1 → D3 → D7 → D21)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Theo dõi số lượng cụm từ ở từng nấc thang ghi nhớ dài hạn.</p>
+          </div>
+          <button onclick="resetAllProgress()" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 text-xs font-bold transition">
+            Reset tiến độ
+          </button>
+        </div>
+        <div id="srs-bars-container" class="space-y-3"></div>
+      </div>
+
+      <!-- Exam Target & Mobile Settings -->
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-extrabold text-sm">🎯 Cài đặt mục tiêu & Giọng đọc</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Điều chỉnh ngày thi IELTS và mục tiêu số thẻ ôn mỗi ngày.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="date" id="setting-exam-date" onchange="saveSettings()" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold" />
+          <select id="setting-daily-goal" onchange="saveSettings()" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="15">Mục tiêu: 15 thẻ/ngày</option>
+            <option value="20" selected>Mục tiêu: 20 thẻ/ngày</option>
+            <option value="30">Mục tiêu: 30 thẻ/ngày</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0B1120]/95 glass-card border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around">
+    <button onclick="switchTab('study')" data-tab="study" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold relative">
+      <span class="text-lg">🎯</span>
+      <span>Ôn Tập</span>
+      <span id="mob-due-badge" class="absolute top-1 right-2 px-1.5 py-0.2 text-[9px] rounded-full bg-rose-500 text-white font-extrabold">0</span>
+    </button>
+    <button onclick="switchTab('units')" data-tab="units" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+      <span class="text-lg">📚</span>
+      <span>3 Bộ Sách</span>
+    </button>
+    <button onclick="switchTab('vault')" data-tab="vault" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+      <span class="text-lg">🗂️</span>
+      <span>Kho Từ</span>
+    </button>
+    <button onclick="switchTab('stats')" data-tab="stats" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+      <span class="text-lg">📊</span>
+      <span>Thống Kê</span>
+    </button>
+  </nav>
+
+  <!-- UNIT DETAIL DRAWER / MODAL -->
+  <div id="unit-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[88vh] rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-pop">
+      <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <span id="um-book-badge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold"></span>
+          <h3 id="um-title" class="font-extrabold text-base sm:text-lg mt-1"></h3>
+        </div>
+        <button onclick="closeUnitModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm">✕</button>
+      </div>
+      <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5" id="um-cat-tabs">
+          <button onclick="filterUnitModal('all')" class="um-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tất cả</button>
+          <button onclick="filterUnitModal('Spotlight')" class="um-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-700">✨ Spotlight</button>
+          <button onclick="filterUnitModal('Word-building')" class="um-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-700">🧱 Word-building</button>
+          <button onclick="filterUnitModal('Paraphrase')" class="um-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-700">🔄 Paraphrase</button>
+          <button onclick="filterUnitModal('Bài mẫu')" class="um-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-700">📝 Bài mẫu</button>
+        </div>
+        <button id="um-study-unit-btn" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm">
+          🚀 Học ngay Unit này
+        </button>
+      </div>
+      <div id="um-cards-list" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ADD CUSTOM VOCAB MODAL -->
+  <div id="add-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">➕ Thêm Cụm Từ / Paraphrase Mới</h3>
+        <button onclick="closeAddModal()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[11px] font-bold text-slate-400">Cuốn sách</label>
+          <select id="add-book" class="w-full mt-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="writing">Writing Skills</option>
+            <option value="reading">Reading Skills</option>
+            <option value="speaking">Speaking & Listening</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-400">Phân mục</label>
+          <select id="add-cat" class="w-full mt-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="Spotlight">✨ Spotlight</option>
+            <option value="Word-building">🧱 Word-building</option>
+            <option value="Paraphrase">🔄 Paraphrase</option>
+            <option value="Bài mẫu">📝 Bài mẫu</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div>
+          <label class="text-[11px] font-bold text-slate-400">Unit số</label>
+          <input type="number" id="add-unit" value="1" min="1" max="10" class="w-full mt-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-bold" />
+        </div>
+        <div class="col-span-2">
+          <label class="text-[11px] font-bold text-slate-400">Cụm từ / Collocation chuẩn *</label>
+          <input type="text" id="add-term" placeholder="VD: reduce the burden on" class="w-full mt-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-bold" />
+        </div>
+      </div>
+      <div>
+        <label class="text-[11px] font-bold text-slate-400">Nghĩa tiếng Việt *</label>
+        <input type="text" id="add-meaning" placeholder="VD: giảm bớt gánh nặng lên..." class="w-full mt-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs" />
+      </div>
+      <div>
+        <label class="text-[11px] font-bold text-slate-400">Paraphrase / Từ đồng nghĩa đề bài</label>
+        <input type="text" id="add-paraphrase" placeholder="VD: decrease the pressure on" class="w-full mt-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs" />
+      </div>
+      <div>
+        <label class="text-[11px] font-bold text-slate-400">Câu gốc trong sách (Dùng cho bài điền từ)</label>
+        <input type="text" id="add-context" placeholder="VD: Hiring assistants reduces the burden on teachers." class="w-full mt-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs" />
+      </div>
+      <div>
+        <label class="text-[11px] font-bold text-slate-400">Câu tự đặt ứng dụng Writing / Speaking</label>
+        <input type="text" id="add-example" placeholder="VD: Investing in public transit reduces the burden on roads." class="w-full mt-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs" />
+      </div>
+      <div class="pt-2 flex justify-end gap-2">
+        <button onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Hủy</button>
+        <button onclick="saveNewCard()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Lưu & Nạp D1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON IMPORT / EXPORT MODAL -->
+  <div id="json-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-3xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">⇄ Đồng Bộ JSON (Gem Giáo Viên IELTS ↔ App)</h3>
+        <button onclick="closeJsonModal()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        Dán mảng JSON từ Gem <strong>Giáo viên IELTS 6.0</strong> để nạp hàng loạt từ mới vào lịch ôn D1, hoặc sao chép dữ liệu sao lưu sang máy khác.
+      </p>
+      <textarea id="json-textarea" rows="7" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3 font-mono text-[11px] focus:outline-none" placeholder='[{"book":"writing","unit":1,"cat":"Spotlight","term":"broaden your horizons","meaning":"mở mang tầm mắt","paraphrase":"expand perspectives","context":"Travelling abroad broadens your horizons."}]'></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold">📤 Xuất Toàn Bộ Backup</button>
+          <button onclick="copyJsonBox()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold">📋 Copy</button>
+        </div>
+        <button onclick="importJsonData()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">📥 Nạp Dữ Liệu JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOUDFLARE KV SYNC MODAL -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">☁️</span>
+          <h3 class="font-extrabold text-base">Đồng Bộ Tự Động Cloudflare KV</h3>
+        </div>
+        <button onclick="closeSyncModal()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        Mọi tiến độ học (<strong>D1 → D21</strong>, <strong>XP</strong>, <strong>Streak</strong> và từ mới nạp thêm) tự động đồng bộ ngầm lên Cloudflare mỗi khi bạn trả lời thẻ. Chỉ cần nhập <strong>cùng một Mã đồng bộ</strong> trên điện thoại và máy tính.
+      </p>
+
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mã đồng bộ cá nhân (Sync ID)</label>
+        <div class="flex gap-2">
+          <input type="text" id="sync-id-input" placeholder="VD: duy-ielts-2027" class="flex-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <button onclick="saveSyncId()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition">
+            Lưu Mã
+          </button>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 space-y-1 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400 font-semibold">Trạng thái kết nối:</span>
+          <span id="sync-modal-status" class="font-extrabold text-emerald-500">Sẵn sàng</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400 font-semibold">Đồng bộ gần nhất:</span>
+          <span id="sync-modal-time" class="font-mono text-slate-600 dark:text-slate-300">Chưa đồng bộ</span>
+        </div>
+        <div class="text-[10px] font-mono text-slate-400 truncate pt-1">
+          API: https://ielts-sync-api.tranduy070107.workers.dev
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="pullFromCloud(false)" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold transition">
+          ⬇️ Kéo từ Cloud về
+        </button>
+        <button onclick="pushToCloud(false)" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+          ⬆️ Đẩy lên Cloud ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-extrabold shadow-xl"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EMBEDDED VOCABULARY CURRICULUM (ALL 3 IELTS ADVANTAGE BOOKS)
+    // =========================================================================
+    const BASE_CURRICULUM = [{"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Spotlight", "term": "mix with new people", "pos": "V + Prep + N", "meaning": "hòa nhập, giao lưu với những người bạn mới", "context": "I find it easy to mix with new people when I travel.", "paraphrase": "socialize with / integrate with locals", "example": "Living on a university campus makes it easier for overseas students to mix with new people."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Spotlight", "term": "adapt to new situations", "pos": "V + Prep + N", "meaning": "thích nghi với những hoàn cảnh mới", "context": "It takes time to adapt to new situations in a foreign country.", "paraphrase": "adjust to unfamiliar environments", "example": "Young people generally adapt to new situations faster than older generations."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Spotlight", "term": "pick up new languages", "pos": "Phrasal V + N", "meaning": "học lỏm / tiếp thu ngôn ngữ mới một cách tự nhiên", "context": "I can pick up new languages without much trouble.", "paraphrase": "acquire foreign language skills informally", "example": "Working in a local café helps international students pick up new languages quickly."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Spotlight", "term": "sample the local cuisine", "pos": "V + N", "meaning": "thưởng thức / nếm thử ẩm thực địa phương", "context": "They don't mind sampling the local cuisine and discovering the culture.", "paraphrase": "try traditional / foreign food", "example": "One of the joys of living abroad is the chance to sample the local cuisine every day."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Spotlight", "term": "start a new life from scratch", "pos": "Idiom / V + N", "meaning": "bắt đầu một cuộc sống mới từ con số không", "context": "Starting a new life from scratch doesn't worry me at all.", "paraphrase": "begin all over again in a different place", "example": "It can be daunting to start a new life from scratch without a support network."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Word-building", "term": "rush into making a decision", "pos": "V + Prep + Gerund", "meaning": "vội vàng đưa ra quyết định", "context": "I just wanted to take my time before I rushed into making any decisions.", "paraphrase": "decide hastily without thinking through", "example": "Graduates should not rush into making a decision about their long-term career."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Word-building", "term": "encourage someone to improve", "pos": "V + Obj + to-Inf", "meaning": "khuyến khích ai đó cải thiện", "context": "This change in mentality encourages them to improve their language skills.", "paraphrase": "motivate individuals to develop", "example": "Living overseas encourages students to improve their communication abilities."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Paraphrase", "term": "have jobs lined up", "pos": "V + N + Adj", "meaning": "đã có sẵn việc làm được sắp xếp trước", "context": "A lot of my friends already had jobs lined up after graduation.", "paraphrase": "have employment organized in advance", "example": "Many top graduates already have jobs lined up before finishing their final exams."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Paraphrase", "term": "harm job prospects", "pos": "V + N", "meaning": "làm tổn hại đến triển vọng nghề nghiệp", "context": "Having a year out wouldn't really harm my job prospects.", "paraphrase": "damage future work opportunities", "example": "Taking an unstructured break without learning new skills might harm job prospects."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Paraphrase", "term": "immerse oneself in", "pos": "V + Reflexive + Prep", "meaning": "đắm mình vào, hòa nhập hoàn toàn vào (văn hóa/ngôn ngữ)", "context": "It was easy for me to immerse myself in the New York culture.", "paraphrase": "become completely involved in an experience", "example": "To become fluent, learners need to immerse themselves in an English-speaking environment."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Paraphrase", "term": "plain sailing", "pos": "Adj + N (Idiom)", "meaning": "thuận buồm xuôi gió, suôn sẻ không trở ngại", "context": "I can't say everything about my adventure was plain sailing.", "paraphrase": "easy and without problems", "example": "Adapting to a foreign academic system is rarely plain sailing in the first semester."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Bài mẫu", "term": "broaden your horizons", "pos": "V + N", "meaning": "mở mang tầm mắt, mở rộng hiểu biết", "context": "One of the main positives of heading overseas is that it broadens your horizons.", "paraphrase": "see more of the world / expand perspectives", "example": "Studying abroad broadens your horizons by exposing you to diverse cultures."}, {"book": "writing", "unit": 1, "unitTitle": "Unit 1: Living abroad (Adv & Disadv 1)", "cat": "Bài mẫu", "term": "outweigh any negatives", "pos": "V + N", "meaning": "vượt trội hơn bất kỳ mặt tiêu cực nào", "context": "Personally, I believe the benefits in terms of personal growth eventually outweigh any negatives.", "paraphrase": "be more significant than the drawbacks", "example": "In my view, the long-term career benefits of working overseas outweigh any negatives."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Spotlight", "term": "rack up a big debt", "pos": "Phrasal V + N", "meaning": "chồng chất một khoản nợ lớn", "context": "University fees are expensive, so many students rack up a big debt.", "paraphrase": "get into / be burdened with debt", "example": "Without government grants, undergraduates often rack up a big debt before graduating."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Spotlight", "term": "cram for an exam", "pos": "V + Prep + N", "meaning": "học nhồi nhét nước rút trước kỳ thi", "context": "It's a really bad idea to cram for an exam because it's impossible to learn everything.", "paraphrase": "revise intensively at the last minute", "example": "Students who cram for an exam usually forget the material shortly after the test."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Spotlight", "term": "continuous assessment", "pos": "Adj + N", "meaning": "đánh giá liên tục trong suốt quá trình học", "context": "Many schools test their pupils by continuous assessment throughout the school year.", "paraphrase": "ongoing evaluation via coursework and small tests", "example": "Continuous assessment reduces exam anxiety and reflects steady academic progress."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Spotlight", "term": "The way forward might be to", "pos": "Academic Chunk", "meaning": "Hướng giải quyết tiếp theo có thể là...", "context": "The way forward might be to increase tax on junk food.", "paraphrase": "A viable solution would be to", "example": "To address teacher shortages, the way forward might be to improve working conditions."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Word-building", "term": "extra-curricular activities", "pos": "Adj + N", "meaning": "các hoạt động ngoại khóa", "context": "It is important for pupils to have a wide range of extra-curricular activities.", "paraphrase": "non-academic pursuits like sport and music", "example": "Participation in extra-curricular activities helps teenagers develop teamwork skills."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Word-building", "term": "repetitive and uninspiring", "pos": "Adj + Conj + Adj", "meaning": "lặp đi lặp lại và thiếu truyền cảm hứng", "context": "Some people think teaching is really repetitive because you teach the same things.", "paraphrase": "monotonous and dull", "example": "Factory work can become repetitive if employees perform the exact same task daily."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Paraphrase", "term": "lucrative profession", "pos": "Adj + N", "meaning": "nghề nghiệp sinh lời cao, kiếm được nhiều tiền", "context": "It became clear that teaching isn't a very lucrative job these days.", "paraphrase": "well-paid career", "example": "Many science graduates choose finance because it is seen as a more lucrative profession."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Paraphrase", "term": "reduce the burden of work on", "pos": "V + N + Prep", "meaning": "giảm bớt gánh nặng công việc lên ai", "context": "The government should reduce the burden of work on teachers by appointing assistants.", "paraphrase": "cut the workload for", "example": "Hiring administrative staff can reduce the burden of work on hospital doctors."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Paraphrase", "term": "snowed under with paperwork", "pos": "Adj + Prep + N", "meaning": "ngập đầu trong giấy tờ, hồ sơ", "context": "I always have too much work to do, and I'm always snowed under with paperwork.", "paraphrase": "overwhelmed with administrative tasks", "example": "Many secondary teachers are snowed under with paperwork, leaving less time for lesson prep."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Bài mẫu", "term": "keep pace with", "pos": "V + N + Prep", "meaning": "theo kịp tốc độ (tăng trưởng/lương) của", "context": "Teachers' pay has not kept pace with that of other professions, such as law or medicine.", "paraphrase": "rise at the same rate as", "example": "Public transport infrastructure has failed to keep pace with rapid urban population growth."}, {"book": "writing", "unit": 2, "unitTitle": "Unit 2: Education & teaching (Prob & Sol 1)", "cat": "Bài mẫu", "term": "the main responsibility lies with", "pos": "N + V + Prep", "meaning": "trách nhiệm chính thuộc về...", "context": "My view is that the main responsibility for solving the problem lies with parents and the government.", "paraphrase": "the primary duty rests on", "example": "Ultimately, the main responsibility for curbing childhood obesity lies with parents."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Spotlight", "term": "a string of offences", "pos": "N + Prep + N", "meaning": "một chuỗi các hành vi phạm tội", "context": "He was sentenced to five years' imprisonment after being found guilty of a string of offences.", "paraphrase": "a series of crimes", "example": "The suspect was arrested following a string of offences in the city centre."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Spotlight", "term": "petty crime", "pos": "Adj + N", "meaning": "tội phạm vặt, ít nghiêm trọng", "context": "Prison doesn't seem like much of a deterrent against petty crime.", "paraphrase": "minor offences such as shoplifting or vandalism", "example": "Community service is often a more effective punishment for petty crime than jail."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Spotlight", "term": "be made to + V (bare)", "pos": "Passive Causative", "meaning": "bị bắt buộc phải làm gì", "context": "If criminals are made to meet their victims, they may think twice about committing crime.", "paraphrase": "be forced to", "example": "Young offenders should be made to repair the public property they have damaged."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Word-building", "term": "a considerable amount of damage", "pos": "Quantifier + Uncountable N", "meaning": "một lượng thiệt hại đáng kể", "context": "Extreme weather conditions can cause a significant amount of damage.", "paraphrase": "extensive destruction", "example": "Vandalism in public parks causes a considerable amount of damage each year."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Paraphrase", "term": "a necessary evil", "pos": "Adj + N", "meaning": "một điều xấu nhưng cần thiết phải có", "context": "The way I see it, prison is a necessary evil preferable to capital punishment.", "paraphrase": "something undesirable that we still need", "example": "Strict surveillance cameras are viewed by many citizens as a necessary evil."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Paraphrase", "term": "rehabilitate offenders", "pos": "V + N", "meaning": "cải tạo, phục hồi nhân phẩm người phạm tội", "context": "I don't think prison is a particularly good way to rehabilitate some people.", "paraphrase": "help criminals reintegrate into society", "example": "Education programmes inside prisons aim to rehabilitate offenders before release."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Paraphrase", "term": "re-offend", "pos": "V", "meaning": "tái phạm tội", "context": "A high percentage of prisoners re-offend once they are released back into the community.", "paraphrase": "commit crimes again", "example": "Without job training, former inmates are much more likely to re-offend."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Bài mẫu", "term": "act as a deterrent", "pos": "V + Prep + N", "meaning": "đóng vai trò như một biện pháp răn đe", "context": "If prison is going to act as a deterrent, then I believe it needs to be tougher.", "paraphrase": "discourage would-be criminals", "example": "Heavy financial fines can act as a deterrent against illegal dumping."}, {"book": "writing", "unit": 3, "unitTitle": "Unit 3: Crime (Opinion Essays 1)", "cat": "Bài mẫu", "term": "A growing number of people hold the view that", "pos": "Academic Opinion Chunk", "meaning": "Ngày càng có nhiều người giữ quan điểm rằng...", "context": "A growing number of people hold the view that prison is not the best punishment.", "paraphrase": "An increasing proportion of society believes that", "example": "A growing number of people hold the view that prevention is better than punishment."}, {"book": "writing", "unit": 4, "unitTitle": "Unit 4: Work (Adv & Disadv 2)", "cat": "Spotlight", "term": "take on more responsibility", "pos": "Phrasal V + N", "meaning": "đảm nhận thêm nhiều trách nhiệm hơn", "context": "Ambitious employees are eager to take on more responsibility to gain promotion.", "paraphrase": "accept greater duties at work", "example": "Working in a small startup allows young staff to take on more responsibility early on."}, {"book": "writing", "unit": 4, "unitTitle": "Unit 4: Work (Adv & Disadv 2)", "cat": "Spotlight", "term": "tend (not) to + V", "pos": "Hedging Verb", "meaning": "có xu hướng (không) làm gì (tránh vơ đũa cả nắm)", "context": "People who work from home tend not to be as productive as office-based workers.", "paraphrase": "are generally inclined to", "example": "Employees who commute long distances tend to suffer from higher stress levels."}, {"book": "writing", "unit": 4, "unitTitle": "Unit 4: Work (Adv & Disadv 2)", "cat": "Word-building", "term": "overworked and undervalued", "pos": "Prefix over- / under-", "meaning": "làm việc quá sức và không được coi trọng đúng mức", "context": "Staff who feel overworked and undervalued are likely to switch jobs.", "paraphrase": "burdened with excessive work and unappreciated", "example": "Many healthcare workers feel overworked and undervalued despite their vital role."}, {"book": "writing", "unit": 4, "unitTitle": "Unit 4: Work (Adv & Disadv 2)", "cat": "Word-building", "term": "work antisocial hours", "pos": "V + Prefix anti- + N", "meaning": "làm việc vào những khung giờ trái với sinh hoạt chung (đêm/cuối tuần)", "context": "Hospitality workers often have to work antisocial hours.", "paraphrase": "work evenings, nights, or weekends", "example": "Having to work antisocial hours can make it difficult to maintain a social life."}, {"book": "writing", "unit": 4, "unitTitle": "Unit 4: Work (Adv & Disadv 2)", "cat": "Paraphrase", "term": "bounce ideas off people", "pos": "V + N + Prep + N", "meaning": "trao đổi, thảo luận ý tưởng với mọi người để lấy phản hồi", "context": "It's nice to be able to bounce ideas off people at work.", "paraphrase": "brainstorm and share thoughts with colleagues", "example": "Remote workers often miss the chance to bounce ideas off people face to face."}, {"book": "writing", "unit": 4, "unitTitle": "Unit 4: Work (Adv & Disadv 2)", "cat": "Paraphrase", "term": "breakdowns in communication", "pos": "N + Prep + N", "meaning": "sự gián đoạn / hiểu lầm trong giao tiếp", "context": "At times, there are breakdowns in communication, not only on the phone but in emails.", "paraphrase": "misunderstandings or failure to communicate", "example": "Relying solely on text messages can lead to frequent breakdowns in communication."}, {"book": "writing", "unit": 4, "unitTitle": "Unit 4: Work (Adv & Disadv 2)", "cat": "Bài mẫu", "term": "from the comfort of their own home", "pos": "Prepositional Chunk", "meaning": "ngay tại sự thoải mái của chính ngôi nhà mình", "context": "A growing number of people are now choosing to work from the comfort of their own home.", "paraphrase": "without leaving one's house", "example": "Online courses enable learners to study from the comfort of their own home."}, {"book": "writing", "unit": 4, "unitTitle": "Unit 4: Work (Adv & Disadv 2)", "cat": "Bài mẫu", "term": "dramatically reduce", "pos": "Adv + V", "meaning": "làm giảm một cách đáng kể / mạnh mẽ", "context": "Clearly, these distractions will dramatically reduce how much work you produce.", "paraphrase": "significantly / considerably decrease", "example": "Working remotely can dramatically reduce daily commuting expenses."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Spotlight", "term": "traffic congestion", "pos": "N + N", "meaning": "sự ùn tắc giao thông", "context": "At rush hour, there is often a lot of traffic congestion in the city centre.", "paraphrase": "gridlock / severe traffic jams", "example": "Expanding metro networks is an effective way to ease urban traffic congestion."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Spotlight", "term": "allocate more resources to", "pos": "V + N + Prep", "meaning": "phân bổ thêm nguồn lực (tiền bạc/nhân lực) cho...", "context": "The government should allocate more resources to renewable energy.", "paraphrase": "invest more funds and effort into", "example": "Local councils need to allocate more resources to maintaining public parks."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Spotlight", "term": "have a zero-tolerance policy on", "pos": "V + N + Prep", "meaning": "có chính sách không khoan nhượng đối với...", "context": "The authorities should have a zero-tolerance policy on people who drop litter.", "paraphrase": "strictly punish every offence without exception", "example": "Cities should have a zero-tolerance policy on illegal industrial waste dumping."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Word-building", "term": "pedestrianized city centre", "pos": "Adj (V-ed) + N", "meaning": "trung tâm thành phố được quy hoạch thành phố đi bộ", "context": "Last year the council pedestrianized the city centre, making it pleasant to walk around.", "paraphrase": "car-free zone for walkers", "example": "A pedestrianized city centre reduces air pollution and boosts local retail."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Word-building", "term": "prohibitive property prices", "pos": "Adj + N", "meaning": "giá bất động sản đắt đỏ đến mức không thể mua nổi", "context": "In central London, the cost of even a one-bedroom flat is prohibitive.", "paraphrase": "extortionate / unaffordable housing costs", "example": "Prohibitive property prices force many young families to commute from the suburbs."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Paraphrase", "term": "priced out of the housing market", "pos": "Passive Idiom", "meaning": "bị đẩy ra khỏi thị trường nhà ở vì giá quá cao", "context": "Many young people are priced out of the housing market and have to rent.", "paraphrase": "unable to afford to buy a home", "example": "First-time buyers are increasingly priced out of the housing market in mega-cities."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Paraphrase", "term": "suffer from road rage", "pos": "V + Prep + N", "meaning": "nổi nóng, bức xúc mất kiểm soát khi lái xe tắc đường", "context": "Forty per cent of people surveyed have suffered from road rage while stuck in traffic.", "paraphrase": "get angry while driving due to congestion", "example": "Daily gridlock causes thousands of commuters to suffer from road rage."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Bài mẫu", "term": "urban conurbations", "pos": "Adj + N", "meaning": "các vùng đô thị lớn hợp nhất", "context": "These days, more and more of us are living in big cities, and urban conurbations are expanding.", "paraphrase": "large sprawling metropolitan areas", "example": "Rapidly growing urban conurbations place immense strain on water supplies."}, {"book": "writing", "unit": 5, "unitTitle": "Unit 5: Cities (Prob & Sol 2)", "cat": "Bài mẫu", "term": "slash ticket prices", "pos": "V + N", "meaning": "cắt giảm mạnh giá vé", "context": "The way forward must be to invest more money in trains and buses, and to slash ticket prices.", "paraphrase": "drastically reduce public transport fares", "example": "If governments slash ticket prices, more commuters will leave their cars at home."}, {"book": "writing", "unit": 6, "unitTitle": "Unit 6: Running a business (Opinion 2)", "cat": "Spotlight", "term": "take into account", "pos": "V + Prep + N", "meaning": "cân nhắc, xem xét đến yếu tố nào", "context": "Criminals should be punished, but we should take into account the circumstances.", "paraphrase": "consider / bear in mind", "example": "Policymakers must take into account the needs of small businesses before raising taxes."}, {"book": "writing", "unit": 6, "unitTitle": "Unit 6: Running a business (Opinion 2)", "cat": "Spotlight", "term": "In all likelihood", "pos": "Prepositional Phrase", "meaning": "Rất có khả năng là...", "context": "In all likelihood, all newspapers will become free papers in the future.", "paraphrase": "It is extremely probable that", "example": "In all likelihood, remote working will remain a permanent feature of modern business."}, {"book": "writing", "unit": 6, "unitTitle": "Unit 6: Running a business (Opinion 2)", "cat": "Word-building", "term": "the rapid development of technology", "pos": "Noun Phrase", "meaning": "sự phát triển nhanh chóng của công nghệ", "context": "People can communicate very easily because of the rapid development of technology.", "paraphrase": "technological advancements", "example": "The rapid development of technology has lowered start-up costs for online entrepreneurs."}, {"book": "writing", "unit": 6, "unitTitle": "Unit 6: Running a business (Opinion 2)", "cat": "Paraphrase", "term": "carry the can", "pos": "Idiom (V + N)", "meaning": "đứng ra chịu trách nhiệm / chịu trận khi có sai sót", "context": "I was also happy to carry the can and take the blame if things went wrong.", "paraphrase": "take full responsibility for a bad decision", "example": "As a company founder, you must be prepared to carry the can when projects fail."}, {"book": "writing", "unit": 6, "unitTitle": "Unit 6: Running a business (Opinion 2)", "cat": "Paraphrase", "term": "learn the ropes", "pos": "Idiom (V + N)", "meaning": "học hỏi các quy trình, kinh nghiệm cơ bản từ đầu", "context": "I'd advise you to work for someone else first, to learn the ropes.", "paraphrase": "learn how a business operates from the beginning", "example": "Spending two years in a corporation helps graduates learn the ropes before going solo."}, {"book": "writing", "unit": 6, "unitTitle": "Unit 6: Running a business (Opinion 2)", "cat": "Bài mẫu", "term": "go bust", "pos": "V + Adj (Collocation)", "meaning": "phá sản, đóng cửa", "context": "If there is an economic downturn, your company can go bust.", "paraphrase": "go bankrupt / go out of business", "example": "Many small retailers go bust during their first year due to poor cashflow."}, {"book": "writing", "unit": 6, "unitTitle": "Unit 6: Running a business (Opinion 2)", "cat": "Bài mẫu", "term": "it is undeniable that", "pos": "Introductory Clause", "meaning": "không thể phủ nhận rằng...", "context": "Having said that, it is undeniable that running a business is risky.", "paraphrase": "there is no doubt that", "example": "It is undeniable that self-employment offers greater autonomy than office work."}, {"book": "writing", "unit": 7, "unitTitle": "Unit 7: Graphs with a trend (Task 1)", "cat": "Spotlight", "term": "Overall, what stands out from the graph is that", "pos": "Task 1 Overview Chunk", "meaning": "Nhìn chung, điều nổi bật nhất từ biểu đồ là...", "context": "Overall, what stands out from the graph is that there were upward trends in income.", "paraphrase": "In general, it can be clearly seen that", "example": "Overall, what stands out from the graph is that renewable energy consumption rose steadily."}, {"book": "writing", "unit": 7, "unitTitle": "Unit 7: Graphs with a trend (Task 1)", "cat": "Spotlight", "term": "fluctuate and then level off", "pos": "V + Conj + Phrasal V", "meaning": "biến động lên xuống rồi sau đó chững lại (đi ngang)", "context": "Income started at £20,000, fluctuated for three years, and then levelled off.", "paraphrase": "experience ups and downs before stabilizing", "example": "Oil prices fluctuated sharply in 2008 before levelling off in the following year."}, {"book": "writing", "unit": 7, "unitTitle": "Unit 7: Graphs with a trend (Task 1)", "cat": "Word-building", "term": "a considerable rise / rose considerably", "pos": "Adj+N ↔ V+Adv", "meaning": "một sự tăng đáng kể / tăng một cách đáng kể", "context": "There was a considerable rise in the income of Robbie's Bakery.", "paraphrase": "a significant increase / grew substantially", "example": "The graph shows a considerable rise in online retail sales between 2015 and 2020."}, {"book": "writing", "unit": 7, "unitTitle": "Unit 7: Graphs with a trend (Task 1)", "cat": "Paraphrase", "term": "over the period in question", "pos": "Time Chunk", "meaning": "trong suốt giai đoạn được đề cập", "context": "The earnings of Lovely Loaves saw a substantial fall over the period in question.", "paraphrase": "throughout the timeframe covered by the chart", "example": "Car ownership doubled over the period in question."}, {"book": "writing", "unit": 7, "unitTitle": "Unit 7: Graphs with a trend (Task 1)", "cat": "Bài mẫu", "term": "Having remained stable at..., income then...", "pos": "Participle Clause", "meaning": "Sau khi duy trì ổn định ở mức..., thu nhập sau đó...", "context": "Having remained stable at approximately £55,000, income then rose sharply.", "paraphrase": "After staying constant at..., earnings subsequently...", "example": "Having remained stable at 30% for three years, unemployment then fell sharply."}, {"book": "writing", "unit": 8, "unitTitle": "Unit 8: Comparative graphs (Task 1)", "cat": "Spotlight", "term": "nowhere near as + adj + as", "pos": "Comparative Structure", "meaning": "kém xa, không hề bằng...", "context": "Toasted sandwiches and salads are nowhere near as popular as doughnuts.", "paraphrase": "considerably less popular than", "example": "Public transport usage in rural areas is nowhere near as high as in major cities."}, {"book": "writing", "unit": 8, "unitTitle": "Unit 8: Comparative graphs (Task 1)", "cat": "Spotlight", "term": "as opposed to / compared to", "pos": "Linking Prepositions", "meaning": "trái ngược với / so với...", "context": "Just 10% needed a garage, as opposed to 30% who said a large kitchen was necessary.", "paraphrase": "whereas / while (followed by clause)", "example": "Men spent 45% of their leisure time on sports, as opposed to 25% for women."}, {"book": "writing", "unit": 8, "unitTitle": "Unit 8: Comparative graphs (Task 1)", "cat": "Word-building", "term": "twice as many ... as / three times higher than", "pos": "Numerical Comparative", "meaning": "nhiều gấp đôi ... so với / cao gấp ba lần so với", "context": "There are twice as many students in upper-intermediate as in advanced classes.", "paraphrase": "double / triple the figure for", "example": "The number of female graduates was three times higher than in 1990."}, {"book": "writing", "unit": 8, "unitTitle": "Unit 8: Comparative graphs (Task 1)", "cat": "Paraphrase", "term": "respectively / in turn", "pos": "Adverbs of Order", "meaning": "tương ứng theo thứ tự lần lượt là", "context": "Cookies and cakes are the next best sellers, with 115 and 100 sold respectively.", "paraphrase": "in the exact order mentioned", "example": "UK and French coffee prices stood at £2.90 and £2.00 respectively."}, {"book": "writing", "unit": 8, "unitTitle": "Unit 8: Comparative graphs (Task 1)", "cat": "Bài mẫu", "term": "outsell ... in six out of eight items", "pos": "V + N + Ratio", "meaning": "bán chạy hơn ... ở 6 trên 8 mặt hàng", "context": "Bernie's Buns is generally the busiest bakery, outselling Lovely Loaves in six out of eight items.", "paraphrase": "achieve higher sales than ... across most categories", "example": "Digital downloads outsold physical CDs in almost every age demographic."}, {"book": "writing", "unit": 9, "unitTitle": "Unit 9: Processes and maps (Task 1)", "cat": "Spotlight", "term": "Once the + N + has/have been + V3", "pos": "Process Sequence Clause", "meaning": "Một khi ... đã được hoàn thành (bị động hiện tại hoàn thành)", "context": "Once the tea has been packed into boxes, the boxes are loaded onto a lorry.", "paraphrase": "After being + V3 / Following this stage", "example": "Once the raw materials have been sorted, they are transported to the factory."}, {"book": "writing", "unit": 9, "unitTitle": "Unit 9: Processes and maps (Task 1)", "cat": "Spotlight", "term": "be knocked down to make way for", "pos": "Passive + Purpose Phrase", "meaning": "bị phá dỡ để nhường chỗ cho...", "context": "The old market in the west of the city has been knocked down to make way for new shops.", "paraphrase": "be demolished and replaced by", "example": "Several disused factories were knocked down to make way for a modern sports complex."}, {"book": "writing", "unit": 9, "unitTitle": "Unit 9: Processes and maps (Task 1)", "cat": "Word-building", "term": "demolition / construction / conversion", "pos": "Process & Map Nouns", "meaning": "sự phá dỡ / sự xây dựng / sự chuyển đổi mục đích", "context": "A notable change has been the conversion of the old train station into a police station.", "paraphrase": "demolishing / building / turning into", "example": "The most striking development was the demolition of the old cinema."}, {"book": "writing", "unit": 9, "unitTitle": "Unit 9: Processes and maps (Task 1)", "cat": "Paraphrase", "term": "under construction", "pos": "Prepositional Phrase", "meaning": "đang trong quá trình xây dựng", "context": "An airport is under construction at the moment and is due to open in three years.", "paraphrase": "currently being built", "example": "A new residential zone is currently under construction on the outskirts of town."}, {"book": "writing", "unit": 9, "unitTitle": "Unit 9: Processes and maps (Task 1)", "cat": "Bài mẫu", "term": "A final interesting development has been the introduction of", "pos": "Map Summary Chunk", "meaning": "Một sự phát triển đáng chú ý cuối cùng là việc đưa vào...", "context": "A final interesting development has been the introduction of a bike-rental scheme.", "paraphrase": "Lastly, a new ... has been established", "example": "A final interesting development has been the introduction of a pedestrian zone."}, {"book": "reading", "unit": 1, "unitTitle": "Unit 1: Full of energy", "cat": "Spotlight", "term": "renewable energy resources", "pos": "Adj + N + N", "meaning": "các nguồn năng lượng tái tạo (mặt trời, gió, thủy triều...)", "context": "Supporting renewable energy resources is key to reducing energy imports.", "paraphrase": "sustainable / greener energy alternatives", "example": "Governments are investing heavily in renewable energy resources to combat climate change."}, {"book": "reading", "unit": 1, "unitTitle": "Unit 1: Full of energy", "cat": "Word-building", "term": "ever more energy-efficient", "pos": "Modifier + Compound Adj", "meaning": "ngày càng tiết kiệm năng lượng hơn", "context": "Will change come from companies producing ever more energy-efficient products?", "paraphrase": "increasingly economical in energy use", "example": "Modern household appliances are designed to be ever more energy-efficient."}, {"book": "reading", "unit": 1, "unitTitle": "Unit 1: Full of energy", "cat": "Paraphrase", "term": "proliferation", "pos": "N", "meaning": "sự gia tăng nhanh chóng, sự bùng nổ về số lượng", "context": "Technology has improved to allow for a proliferation of Natural Gas Vehicles.", "paraphrase": "great / rapid increase", "example": "The proliferation of smartphones has transformed how people access news."}, {"book": "reading", "unit": 1, "unitTitle": "Unit 1: Full of energy", "cat": "Paraphrase", "term": "pose impediments to", "pos": "V + N + Prep", "meaning": "gây ra những trở ngại, rào cản đối với...", "context": "Higher initial cost and lack of infrastructure pose impediments to the spread of NGVs.", "paraphrase": "create barriers / obstacles to", "example": "High tuition fees pose impediments to students from low-income backgrounds."}, {"book": "reading", "unit": 1, "unitTitle": "Unit 1: Full of energy", "cat": "Paraphrase", "term": "stringent environmental standards", "pos": "Adj + Adj + N", "meaning": "các tiêu chuẩn môi trường nghiêm ngặt, khắt khe", "context": "California has some of the most stringent environmental standards.", "paraphrase": "strict ecological requirements", "example": "Factories must comply with stringent environmental standards to reduce emissions."}, {"book": "reading", "unit": 1, "unitTitle": "Unit 1: Full of energy", "cat": "Bài mẫu", "term": "make up the shortfall", "pos": "Phrasal V + N", "meaning": "bù đắp phần thiếu hụt", "context": "What could make up the shortfall when the wind stops blowing?", "paraphrase": "compensate for a deficiency", "example": "Battery storage systems are needed to make up the shortfall during cloudy days."}, {"book": "reading", "unit": 1, "unitTitle": "Unit 1: Full of energy", "cat": "Bài mẫu", "term": "burn the midnight oil", "pos": "Idiom", "meaning": "thức khuya làm việc hoặc học bài miệt mài", "context": "Steffi has been burning the midnight oil for the last two weeks before her exam.", "paraphrase": "study or work late into the night", "example": "Many candidates burn the midnight oil in the final month before their IELTS test."}, {"book": "reading", "unit": 2, "unitTitle": "Unit 2: Health, wealth and happiness", "cat": "Spotlight", "term": "sedentary lifestyle", "pos": "Adj + N", "meaning": "lối sống ít vận động, ngồi nhiều", "context": "Our dependence on computers has meant that many of us lead a sedentary lifestyle.", "paraphrase": "inactive way of living", "example": "A sedentary lifestyle increases the risk of obesity and cardiovascular disease."}, {"book": "reading", "unit": 2, "unitTitle": "Unit 2: Health, wealth and happiness", "cat": "Spotlight", "term": "feel-good factor", "pos": "Compound N", "meaning": "cảm giác phấn chấn, vui vẻ, lạc quan", "context": "Physical exercise releases endorphins, and that gives you a feel-good factor.", "paraphrase": "sense of well-being and happiness", "example": "Sunny weather often creates a feel-good factor across the entire city."}, {"book": "reading", "unit": 2, "unitTitle": "Unit 2: Health, wealth and happiness", "cat": "Word-building", "term": "overriding priority", "pos": "Adj (Participle) + N", "meaning": "ưu tiên hàng đầu, quan trọng hơn tất cả", "context": "Lord Layard urged the government to recognize that economic growth need not be an overriding priority.", "paraphrase": "most important goal above all else", "example": "Ensuring public safety must remain the overriding priority of urban planners."}, {"book": "reading", "unit": 2, "unitTitle": "Unit 2: Health, wealth and happiness", "cat": "Paraphrase", "term": "apparent paradox", "pos": "Adj + N", "meaning": "nghịch lý rõ ràng (điều tưởng chừng vô lý nhưng có thật)", "context": "Economists noticed one apparent paradox: GDP rose, yet contentment remained static.", "paraphrase": "something that seems contradictory or illogical", "example": "It is an apparent paradox that people in wealthier nations report higher stress."}, {"book": "reading", "unit": 2, "unitTitle": "Unit 2: Health, wealth and happiness", "cat": "Paraphrase", "term": "of any great magnitude", "pos": "Prepositional Phrase", "meaning": "có quy mô hoặc tầm quan trọng lớn", "context": "It was not until the late 18th century that Manchester became a population centre of any great magnitude.", "paraphrase": "of considerable size and importance", "example": "An earthquake of any great magnitude can disrupt regional supply chains."}, {"book": "reading", "unit": 2, "unitTitle": "Unit 2: Health, wealth and happiness", "cat": "Bài mẫu", "term": "subscribe to the idea", "pos": "V + Prep + N", "meaning": "đồng tình, ủng hộ quan điểm rằng...", "context": "Some political leaders subscribe to the idea that measuring well-being by GDP is a dead-end.", "paraphrase": "agree with / support the notion", "example": "Many psychologists subscribe to the idea that strong relationships drive happiness."}, {"book": "reading", "unit": 3, "unitTitle": "Unit 3: Communication", "cat": "Spotlight", "term": "channels of communication", "pos": "N + Prep + N", "meaning": "các kênh giao tiếp, liên lạc", "context": "Even when relationships are bad, it's important to keep channels of communication open.", "paraphrase": "ways or systems for exchanging information", "example": "Good managers maintain open channels of communication with every team member."}, {"book": "reading", "unit": 3, "unitTitle": "Unit 3: Communication", "cat": "Word-building", "term": "hydrophone / submarine / sub-editor", "pos": "Prefixes hydro- / sub-", "meaning": "máy thu âm dưới nước / tàu ngầm / biên tập viên phụ", "context": "The hydrophone was developed to detect the presence of submarines underwater.", "paraphrase": "water-sound instrument / underwater vessel", "example": "Understanding prefixes like hydro- and sub- helps guess unfamiliar technical words."}, {"book": "reading", "unit": 3, "unitTitle": "Unit 3: Communication", "cat": "Paraphrase", "term": "ubiquitous", "pos": "Adj", "meaning": "phổ biến khắp mọi nơi, đâu đâu cũng có", "context": "Once the preserve of the elite, the mobile phone is now ubiquitous across Africa.", "paraphrase": "found everywhere / omnipresent", "example": "High-speed internet access has become ubiquitous in modern workplaces."}, {"book": "reading", "unit": 3, "unitTitle": "Unit 3: Communication", "cat": "Paraphrase", "term": "a fraction of a second", "pos": "N + Prep + N", "meaning": "một phần nhỏ của giây (tích tắc)", "context": "The sound reaches one ear a fraction of a second before the other.", "paraphrase": "a very short period of time", "example": "Modern computers can process complex queries in a fraction of a second."}, {"book": "reading", "unit": 3, "unitTitle": "Unit 3: Communication", "cat": "Bài mẫu", "term": "in a state of constant flux", "pos": "Prepositional Idiom", "meaning": "trong trạng thái liên tục biến đổi không ngừng", "context": "Taken together, these differences build a picture of language as being in a state of constant flux.", "paraphrase": "continuously changing and evolving", "example": "The digital job market is in a state of constant flux due to automation."}, {"book": "reading", "unit": 4, "unitTitle": "Unit 4: Work and money", "cat": "Spotlight", "term": "do your homework", "pos": "Idiom (V + N)", "meaning": "tìm hiểu kỹ thông tin trước (khi phỏng vấn/đàm phán)", "context": "Do your homework and read up on the company history before the interview.", "paraphrase": "research thoroughly in advance", "example": "Candidates who do their homework stand a much higher chance of impressing recruiters."}, {"book": "reading", "unit": 4, "unitTitle": "Unit 4: Work and money", "cat": "Word-building", "term": "de-skilling / subdivision of labour", "pos": "Prefix de- / sub- + N", "meaning": "làm giảm yêu cầu kỹ năng / sự phân công lao động chi tiết", "context": "Scientific Management has been criticized for de-skilling labour through subdivision of tasks.", "paraphrase": "breaking jobs into repetitive unskilled elements", "example": "Excessive automation can lead to the de-skilling of traditional craftspeople."}, {"book": "reading", "unit": 4, "unitTitle": "Unit 4: Work and money", "cat": "Paraphrase", "term": "bite the bullet", "pos": "Idiom", "meaning": "cắn răng chấp nhận làm việc khó khăn/không dễ chịu", "context": "Aussie businesses have finally decided to bite the bullet and start culling staff.", "paraphrase": "choose to do something unpleasant but necessary", "example": "The company had to bite the bullet and restructure to avoid bankruptcy."}, {"book": "reading", "unit": 4, "unitTitle": "Unit 4: Work and money", "cat": "Paraphrase", "term": "erroneous", "pos": "Adj", "meaning": "sai lầm, không chính xác", "context": "Genetic analysis suggests that this traditional view may be erroneous.", "paraphrase": "mistaken / incorrect / false", "example": "Making decisions based on erroneous data can cost a business millions."}, {"book": "reading", "unit": 4, "unitTitle": "Unit 4: Work and money", "cat": "Bài mẫu", "term": "fall foul of the law", "pos": "Idiom", "meaning": "vi phạm pháp luật, vướng vào rắc rối pháp lý", "context": "Alternative currencies like the Brixton Pound succeed without falling foul of the law.", "paraphrase": "break legal rules / get into trouble with authorities", "example": "Online businesses must respect copyright rules so as not to fall foul of the law."}, {"book": "reading", "unit": 5, "unitTitle": "Unit 5: Society and social issues", "cat": "Spotlight", "term": "civilized society", "pos": "Adj + N", "meaning": "xã hội văn minh", "context": "A mark of any civilized society is how it tolerates people from different backgrounds.", "paraphrase": "advanced, humane community", "example": "Protecting vulnerable minorities is a fundamental duty of any civilized society."}, {"book": "reading", "unit": 5, "unitTitle": "Unit 5: Society and social issues", "cat": "Word-building", "term": "it remains to be seen", "pos": "Passive Infinitive Chunk", "meaning": "vẫn còn phải chờ xem (kết quả ra sao)", "context": "It remains to be seen whether the government measures actually improve the condition.", "paraphrase": "it is not yet certain", "example": "It remains to be seen whether strict online regulations can curb cybercrime."}, {"book": "reading", "unit": 5, "unitTitle": "Unit 5: Society and social issues", "cat": "Paraphrase", "term": "wreak havoc", "pos": "V + N", "meaning": "gây ra sự tàn phá, hỗn loạn nghiêm trọng", "context": "A few defectors can wreak havoc so great that reactive rebalancing is not enough.", "paraphrase": "cause widespread damage and chaos", "example": "Severe cyberattacks can wreak havoc on international banking networks."}, {"book": "reading", "unit": 5, "unitTitle": "Unit 5: Society and social issues", "cat": "Bài mẫu", "term": "reinforce stereotypes", "pos": "V + N", "meaning": "củng cố thêm các định kiến, khuôn mẫu rập khuôn", "context": "The mass media have reinforced stereotypes relating to race, class and gender.", "paraphrase": "strengthen biased generalizations", "example": "One-sided news coverage often reinforces stereotypes about minority communities."}, {"book": "reading", "unit": 6, "unitTitle": "Unit 6: The world around us", "cat": "Spotlight", "term": "throwaway lifestyle", "pos": "Adj + N", "meaning": "lối sống dùng một lần rồi vứt bỏ", "context": "In large parts of the world, we have grown used to a throwaway lifestyle.", "paraphrase": "unsustainable consumer habit of discarding goods", "example": "Cheap fast fashion encourages a throwaway lifestyle that fills up landfills."}, {"book": "reading", "unit": 6, "unitTitle": "Unit 6: The world around us", "cat": "Word-building", "term": "purification / desalination", "pos": "Process Nouns (-tion)", "meaning": "sự thanh lọc / quá trình khử mặn nước biển", "context": "The process of purification removes impurities from liquids.", "paraphrase": "cleaning / removing salt from seawater", "example": "Large-scale desalination plants help arid coastal cities secure drinking water."}, {"book": "reading", "unit": 6, "unitTitle": "Unit 6: The world around us", "cat": "Paraphrase", "term": "outstrip the sustainable supply", "pos": "V + N", "meaning": "vượt quá nguồn cung cấp bền vững", "context": "Desalination is adopted in areas where demand has outstripped the sustainable supply.", "paraphrase": "exceed the available renewable amount", "example": "Urban water demand has outstripped the sustainable supply in several dry regions."}, {"book": "reading", "unit": 6, "unitTitle": "Unit 6: The world around us", "cat": "Bài mẫu", "term": "vanish off the face of the earth", "pos": "Idiom with 'earth'", "meaning": "biến mất hoàn toàn không dấu vết", "context": "It was as if those endangered species had vanished off the face of the earth.", "paraphrase": "disappear completely", "example": "Without habitat protection, thousands of insect species could vanish off the face of the earth."}, {"book": "reading", "unit": 7, "unitTitle": "Unit 7: Sell, sell, sell", "cat": "Spotlight", "term": "brand loyalty / celebrity endorsement", "pos": "Marketing Collocations", "meaning": "lòng trung thành thương hiệu / quảng bá nhờ người nổi tiếng", "context": "Companies use celebrity endorsement to boost sales and build brand loyalty.", "paraphrase": "customers sticking to favourite products / famous promotion", "example": "Strong brand loyalty allows companies to retain customers even when prices rise."}, {"book": "reading", "unit": 7, "unitTitle": "Unit 7: Sell, sell, sell", "cat": "Word-building", "term": "shopaholic / affluent", "pos": "N / Adj", "meaning": "người nghiện mua sắm / giàu có, sung túc", "context": "The era that invented the term 'shopaholic' saw shopping become a serious addiction.", "paraphrase": "compulsive buyer / wealthy", "example": "Luxury brands primarily target affluent consumers who value status symbols."}, {"book": "reading", "unit": 7, "unitTitle": "Unit 7: Sell, sell, sell", "cat": "Paraphrase", "term": "hard to come by", "pos": "Adj + to-Inf (Idiom)", "meaning": "khó kiếm, hiếm có, khó thu thập được", "context": "Statistics on junk mail are hard to come by, rather like a closely guarded secret.", "paraphrase": "difficult to find or obtain", "example": "Reliable data on informal employment is often hard to come by."}, {"book": "reading", "unit": 7, "unitTitle": "Unit 7: Sell, sell, sell", "cat": "Bài mẫu", "term": "increase their share of the pie", "pos": "Idiom", "meaning": "mở rộng thị phần của mình", "context": "Companies spend heavily on increasing their share of the pie through advertising.", "paraphrase": "gain a larger market share", "example": "Tech giants compete fiercely to increase their share of the pie in cloud computing."}, {"book": "reading", "unit": 8, "unitTitle": "Unit 8: The road to success", "cat": "Spotlight", "term": "go from strength to strength", "pos": "Idiom", "meaning": "ngày càng phát triển vững mạnh, thành công nối tiếp thành công", "context": "Under his leadership, the club has gone from strength to strength.", "paraphrase": "become increasingly successful", "example": "Since launching its online platform, the business has gone from strength to strength."}, {"book": "reading", "unit": 8, "unitTitle": "Unit 8: The road to success", "cat": "Spotlight", "term": "not cut the mustard / go belly up", "pos": "Idioms (Failure)", "meaning": "không đáp ứng được kỳ vọng / phá sản thất bại hoàn toàn", "context": "After three weeks, we decided the new manager just couldn't cut the mustard.", "paraphrase": "fail to meet standards / go bankrupt", "example": "Startups that ignore customer feedback often go belly up within a year."}, {"book": "reading", "unit": 8, "unitTitle": "Unit 8: The road to success", "cat": "Word-building", "term": "unqualified disaster / nosedive", "pos": "Adj + N / V", "meaning": "thảm họa hoàn toàn / lao dốc không phanh", "context": "The much-publicized launch was an unqualified disaster and sales nosedived.", "paraphrase": "complete failure / plummet rapidly", "example": "Poor quality control turned the product launch into an unqualified disaster."}, {"book": "reading", "unit": 8, "unitTitle": "Unit 8: The road to success", "cat": "Paraphrase", "term": "vicious circle", "pos": "Adj + N", "meaning": "vòng luẩn quẩn", "context": "Roads are dangerous because parents drive kids to school — an infamous vicious circle.", "paraphrase": "self-perpetuating cycle of cause and effect", "example": "Poverty and lack of education often trap families in a vicious circle."}, {"book": "reading", "unit": 8, "unitTitle": "Unit 8: The road to success", "cat": "Bài mẫu", "term": "recalibrate what we think of as success", "pos": "V + Clause", "meaning": "điều chỉnh lại cách chúng ta định nghĩa về thành công", "context": "We need to recalibrate what we think of as success beyond just top exam grades.", "paraphrase": "redefine / alter our perspective on achievement", "example": "Modern employers must recalibrate what they think of as success to value creativity."}, {"book": "reading", "unit": 9, "unitTitle": "Unit 9: Networks", "cat": "Spotlight", "term": "the able-bodied / the needy / those unscathed", "pos": "the + Adj (Group Nouns)", "meaning": "người khỏe mạnh / người nghèo khó / những người bình an vô sự", "context": "We often use 'the + adjective' such as the wealthy or the needy to refer to a group.", "paraphrase": "healthy people / disadvantaged people / unharmed individuals", "example": "Charities provide essential food and shelter for the needy during winter."}, {"book": "reading", "unit": 9, "unitTitle": "Unit 9: Networks", "cat": "Word-building", "term": "akin to / bear a resemblance / discrepancy between", "pos": "Compare/Contrast Chunks", "meaning": "tương tự như / có nét giống với / sự chênh lệch giữa", "context": "What appears to be human multi-tasking is more akin to channel surfing.", "paraphrase": "similar to / look like / difference between", "example": "There is a widening discrepancy between rural and urban household incomes."}, {"book": "reading", "unit": 9, "unitTitle": "Unit 9: Networks", "cat": "Paraphrase", "term": "prone to decay / resilient to neglect", "pos": "Adj + Prep + N", "meaning": "dễ phai nhạt nếu không vun đắp / bền bỉ dù ít liên lạc", "context": "Friendships are prone to decay if untended, whereas family ties are resilient to neglect.", "paraphrase": "likely to weaken / able to withstand lack of attention", "example": "Language skills are prone to decay unless practised regularly."}, {"book": "reading", "unit": 9, "unitTitle": "Unit 9: Networks", "cat": "Bài mẫu", "term": "still in its infancy", "pos": "Idiom", "meaning": "vẫn còn ở giai đoạn sơ khai, mới bắt đầu", "context": "A hot topic of psychological research, the study of multi-tasking is still in its infancy.", "paraphrase": "at a very early stage of development", "example": "Commercial space tourism is still in its infancy compared to aviation."}, {"book": "reading", "unit": 10, "unitTitle": "Unit 10: Sport, leisure and time", "cat": "Spotlight", "term": "keep in shape / work off steam / race against the clock", "pos": "Prepositional Collocations", "meaning": "giữ dáng / giải tỏa căng thẳng / chạy đua với thời gian", "context": "Regular exercise helps you keep in shape and work off steam after work.", "paraphrase": "stay fit / release nervous energy / hurry before a deadline", "example": "Team sports are a brilliant way for students to keep in shape and work off steam."}, {"book": "reading", "unit": 10, "unitTitle": "Unit 10: Sport, leisure and time", "cat": "Word-building", "term": "for the time being / ahead of time / at a time", "pos": "Time Expressions", "meaning": "tạm thời lúc này / sớm trước thời hạn / cùng một lúc", "context": "You can leave your things here for the time being; the machine processes 1,200 at a time.", "paraphrase": "temporarily / early / simultaneously", "example": "Arriving ahead of time helps candidates stay calm before an interview."}, {"book": "reading", "unit": 10, "unitTitle": "Unit 10: Sport, leisure and time", "cat": "Paraphrase", "term": "against impossible odds", "pos": "Prepositional Phrase", "meaning": "bất chấp muôn vàn khó khăn tưởng chừng không thể vượt qua", "context": "Science is also about solving concrete problems against impossible odds.", "paraphrase": "despite overwhelming difficulties", "example": "The small research team succeeded in developing the vaccine against impossible odds."}, {"book": "reading", "unit": 10, "unitTitle": "Unit 10: Sport, leisure and time", "cat": "Bài mẫu", "term": "zip by in the blink of an eye", "pos": "Phrasal V + Idiom", "meaning": "trôi qua nhanh như một cái chớp mắt", "context": "While youthful summers seemed endless, the summers of later years zip by in the blink of an eye.", "paraphrase": "pass extremely quickly", "example": "The one-hour IELTS Reading test seems to zip by in the blink of an eye."}, {"book": "speaking", "unit": 1, "unitTitle": "Unit 1: Personal circumstances (Part 1)", "cat": "Spotlight", "term": "work in advertising / work on a project / work as a", "pos": "Prepositions with 'work'", "meaning": "làm trong ngành quảng cáo / làm một dự án / làm nghề gì", "context": "I work in advertising and I'm working on a very interesting project at the moment.", "paraphrase": "be employed in a sector / handle an assignment", "example": "I currently work as a software intern and I'm working on a mobile banking app."}, {"book": "speaking", "unit": 1, "unitTitle": "Unit 1: Personal circumstances (Part 1)", "cat": "Spotlight", "term": "job satisfaction / career prospects", "pos": "Compound Nouns", "meaning": "sự hài lòng trong công việc / triển vọng thăng tiến nghề nghiệp", "context": "I love seeing children learn; that's why I get so much job satisfaction.", "paraphrase": "fulfilment at work / future advancement opportunities", "example": "Although teaching isn't always lucrative, it offers immense job satisfaction."}, {"book": "speaking", "unit": 1, "unitTitle": "Unit 1: Personal circumstances (Part 1)", "cat": "Word-building", "term": "flat / pavement / town centre (BE) vs. apartment / sidewalk / downtown (AE)", "pos": "BE vs AE Vocabulary", "meaning": "căn hộ / vỉa hè / trung tâm thành phố (Anh-Anh vs Anh-Mỹ)", "context": "Both British and American English are acceptable, but it is best to be consistent.", "paraphrase": "residential unit / footpath / city centre", "example": "I live in a spacious two-bedroom flat just ten minutes from the town centre."}, {"book": "speaking", "unit": 1, "unitTitle": "Unit 1: Personal circumstances (Part 1)", "cat": "Paraphrase", "term": "memorable characters", "pos": "Adj + N", "meaning": "những người thú vị, đáng nhớ", "context": "Upgrade 'I meet lots of interesting people' to 'I've met lots of memorable characters.'", "paraphrase": "fascinating individuals", "example": "Working part-time at a café allowed me to meet lots of memorable characters."}, {"book": "speaking", "unit": 1, "unitTitle": "Unit 1: Personal circumstances (Part 1)", "cat": "Bài mẫu", "term": "There's always a lot going on", "pos": "Speaking Part 1 Chunk", "meaning": "Ở đó luôn có rất nhiều hoạt động sôi nổi diễn ra", "context": "Yes, I like living in my city. There's always a lot going on, and all my friends are there.", "paraphrase": "it is vibrant and lively with many events", "example": "I love living near the university district because there's always a lot going on."}, {"book": "speaking", "unit": 2, "unitTitle": "Unit 2: Leisure interests (Part 1)", "cat": "Spotlight", "term": "let my hair down / unwind", "pos": "Idiom / V", "meaning": "thư giãn thoải mái, xả hơi sau giờ làm việc căng thẳng", "context": "People tell me I should try to let my hair down sometimes instead of working so hard.", "paraphrase": "chill out / take it easy / wind down", "example": "At the weekend, I like to let my hair down by going cycling with friends."}, {"book": "speaking", "unit": 2, "unitTitle": "Unit 2: Leisure interests (Part 1)", "cat": "Spotlight", "term": "I can't get enough ... / ... leaves me cold", "pos": "Likes & Dislikes Idioms", "meaning": "Tôi mê mẩn không bao giờ chán... / ...chẳng gây hứng thú gì cho tôi", "context": "I can't get enough science fiction, whereas most rock music leaves me cold.", "paraphrase": "adore / be indifferent or unimpressed by", "example": "I'm a big fan of historical documentaries, though reality TV leaves me cold."}, {"book": "speaking", "unit": 2, "unitTitle": "Unit 2: Leisure interests (Part 1)", "cat": "Word-building", "term": "biopic / rom-com / rockumentary", "pos": "Blended Genre Nouns", "meaning": "phim tiểu sử / phim hài lãng mạn / phim tài liệu âm nhạc", "context": "Learning specific genre words like biopic and rom-com demonstrates lexical range.", "paraphrase": "biographical film / romantic comedy", "example": "Last night I watched a fascinating biopic about a famous scientist."}, {"book": "speaking", "unit": 2, "unitTitle": "Unit 2: Leisure interests (Part 1)", "cat": "Paraphrase", "term": "have two or three books on the go", "pos": "Idiom", "meaning": "đang đọc song song hai ba cuốn sách cùng lúc", "context": "I read a lot and I often have two or three books on the go at the same time.", "paraphrase": "be currently reading multiple books", "example": "I usually have two or three books on the go—one non-fiction and one novel."}, {"book": "speaking", "unit": 2, "unitTitle": "Unit 2: Leisure interests (Part 1)", "cat": "Bài mẫu", "term": "Sorry, I didn't catch that. Could you repeat the question?", "pos": "Exam Repair Strategy", "meaning": "Xin lỗi, tôi chưa nghe rõ. Thầy/cô có thể nhắc lại câu hỏi được không?", "context": "Candidate: Sorry, I didn't catch that. Could you repeat the question?", "paraphrase": "Could you say that again, please?", "example": "If the examiner speaks too fast in Part 3, politely say: 'Sorry, I didn't catch that.'"}, {"book": "speaking", "unit": 3, "unitTitle": "Unit 3: Finding your own path (Parts 2 & 3)", "cat": "Spotlight", "term": "sooner rather than later / in due course", "pos": "Future Time Phrases", "meaning": "càng sớm càng tốt / đúng lúc thích hợp trong tương lai", "context": "I'll be applying for a course sooner rather than later, and get results in due course.", "paraphrase": "in the near future / at the appropriate time", "example": "I intend to take my IELTS exam sooner rather than later so I can apply for scholarships."}, {"book": "speaking", "unit": 3, "unitTitle": "Unit 3: Finding your own path (Parts 2 & 3)", "cat": "Spotlight", "term": "once in a blue moon / every now and then", "pos": "Frequency Idioms", "meaning": "hiếm khi (năm thì mười họa) / thỉnh thoảng", "context": "Use frequency expressions like once in a blue moon instead of always saying 'rarely'.", "paraphrase": "almost never / occasionally / from time to time", "example": "Because I'm busy with university projects, I only go to the cinema once in a blue moon."}, {"book": "speaking", "unit": 3, "unitTitle": "Unit 3: Finding your own path (Parts 2 & 3)", "cat": "Word-building", "term": "It would be nice to... (Conditional Future)", "pos": "Modal 'would' for uncertainty", "meaning": "Sẽ thật tuyệt nếu... (dùng 'would' cho kế hoạch chưa chắc chắn)", "context": "It would be nice to use my English in my daily work, though I'm not sure I'll get the job.", "paraphrase": "hypothetical future wish", "example": "It would be great to work for an international engineering firm after graduating."}, {"book": "speaking", "unit": 3, "unitTitle": "Unit 3: Finding your own path (Parts 2 & 3)", "cat": "Paraphrase", "term": "somebody was off sick", "pos": "Collocation", "meaning": "ai đó nghỉ ốm", "context": "A friend was working in the restaurant and somebody was off sick, so I went to help out.", "paraphrase": "absent from work due to illness", "example": "When a colleague is off sick, the rest of the team has to cover their shifts."}, {"book": "speaking", "unit": 3, "unitTitle": "Unit 3: Finding your own path (Parts 2 & 3)", "cat": "Bài mẫu", "term": "From what I've seen / In my experience", "pos": "Part 3 Personal Framing", "meaning": "Theo những gì tôi chứng kiến / Theo kinh nghiệm của tôi", "context": "From what I've seen, people with their own shops regularly work extremely long hours.", "paraphrase": "based on my personal observation", "example": "In my experience, flexible working hours significantly boost employee morale."}, {"book": "speaking", "unit": 4, "unitTitle": "Unit 4: Equal opportunities? (Parts 2 & 3)", "cat": "Spotlight", "term": "there was no obligation to / pick and choose", "pos": "Obligation & Choice Phrases", "meaning": "không có sự bắt buộc phải / tự do lựa chọn theo ý thích", "context": "There was no obligation to perform, and each group could pick and choose what to study.", "paraphrase": "it was optional / select freely", "example": "At university, students can pick and choose elective modules that match their interests."}, {"book": "speaking", "unit": 4, "unitTitle": "Unit 4: Equal opportunities? (Parts 2 & 3)", "cat": "Word-building", "term": "primary / secondary / sixth-form college (BE) vs. elementary / junior high / high school (AE)", "pos": "Education Systems", "meaning": "cấp 1 / cấp 2 / cấp 3 (Hệ thống trường Anh vs Mỹ)", "context": "Choose the nearest British or American English equivalents to describe your school.", "paraphrase": "school stages by age group", "example": "I attended a local secondary school before moving to a sixth-form college."}, {"book": "speaking", "unit": 4, "unitTitle": "Unit 4: Equal opportunities? (Parts 2 & 3)", "cat": "Paraphrase", "term": "a bit of a nobody", "pos": "Idiom", "meaning": "một người mờ nhạt, không ai biết đến", "context": "Instead of being a bit of a nobody in the school, everybody knew who I was after the play.", "paraphrase": "an unnoticed or insignificant person", "example": "Joining the debate club helped me grow from a bit of a nobody into a confident speaker."}, {"book": "speaking", "unit": 4, "unitTitle": "Unit 4: Equal opportunities? (Parts 2 & 3)", "cat": "Bài mẫu", "term": "I've never really thought about that. / That's a good question.", "pos": "Filling-in Fluency Phrases", "meaning": "Tôi chưa từng nghĩ kỹ về điều đó. / Đó là một câu hỏi hay.", "context": "Use 'filling-in' phrases to buy a few seconds to organize complex Part 3 thoughts.", "paraphrase": "natural hesitation fillers", "example": "That's a good question—I suppose technology has changed classrooms in two main ways."}, {"book": "speaking", "unit": 5, "unitTitle": "Unit 5: Getting from A to B (Parts 2 & 3)", "cat": "Spotlight", "term": "urban regeneration / pedestrian precinct / ring road", "pos": "City Planning Nouns", "meaning": "tái thiết đô thị / khu phố đi bộ / đường vành đai", "context": "Over the last few years, an urban regeneration programme has completely transformed it.", "paraphrase": "city renewal / car-free shopping zone / bypass road", "example": "Urban regeneration has turned old industrial docks into vibrant cultural quarters."}, {"book": "speaking", "unit": 5, "unitTitle": "Unit 5: Getting from A to B (Parts 2 & 3)", "cat": "Word-building", "term": "I got the impression that / The overall impression I have is", "pos": "Impression Language", "meaning": "Tôi có ấn tượng rằng / Ấn tượng tổng quát của tôi là...", "context": "The overall impression I have is that Vienna is a great place to visit as a tourist.", "paraphrase": "It seemed to me that / You get the feeling that", "example": "I got the impression that local residents were genuinely proud of their city's heritage."}, {"book": "speaking", "unit": 5, "unitTitle": "Unit 5: Getting from A to B (Parts 2 & 3)", "cat": "Paraphrase", "term": "To put it another way / By that I mean", "pos": "Clarifying Phrases", "meaning": "Nói theo một cách khác / Ý tôi muốn nói là...", "context": "To put it another way, tourism supports a lot of people financially in the historic centre.", "paraphrase": "In other words", "example": "City life can be exhausting—by that I mean even simple errands take hours in traffic."}, {"book": "speaking", "unit": 5, "unitTitle": "Unit 5: Getting from A to B (Parts 2 & 3)", "cat": "Bài mẫu", "term": "lose their original character", "pos": "V + N", "meaning": "đánh mất bản sắc vốn có ban đầu", "context": "The problem is that cities with too many visitors can lose their original character.", "paraphrase": "become overly commercialized and unauthentic", "example": "Historic towns risk losing their original character if traditional shops are replaced by chains."}, {"book": "speaking", "unit": 6, "unitTitle": "Unit 6: Dumbed down? (Parts 2 & 3)", "cat": "Spotlight", "term": "current-affairs programme / literary adaptation / soap opera", "pos": "Media & TV Genres", "context": "I watch the news and some current-affairs programmes, but apart from that very little TV.", "paraphrase": "news analysis show / TV version of a book / drama serial", "example": "A well-made literary adaptation often inspires viewers to read the original novel."}, {"book": "speaking", "unit": 6, "unitTitle": "Unit 6: Dumbed down? (Parts 2 & 3)", "cat": "Word-building", "term": "possibly the + superlative + of all time", "pos": "Complex Superlative", "meaning": "có lẽ là ... nhất mọi thời đại", "context": "The Simpsons is possibly the most famous cartoon series of all time.", "paraphrase": "arguably the greatest ... ever made", "example": "Planet Earth is possibly the most visually stunning nature documentary of all time."}, {"book": "speaking", "unit": 6, "unitTitle": "Unit 6: Dumbed down? (Parts 2 & 3)", "cat": "Paraphrase", "term": "dumbed down", "pos": "Phrasal Adj", "meaning": "bị đơn giản hóa quá mức, làm giảm chất lượng trí tuệ để câu khách", "context": "She does not agree that the programme has become dumbed down over the years.", "paraphrase": "oversimplified to appeal to the lowest common denominator", "example": "Critics argue that television news has been dumbed down into celebrity gossip."}, {"book": "speaking", "unit": 6, "unitTitle": "Unit 6: Dumbed down? (Parts 2 & 3)", "cat": "Bài mẫu", "term": "Having said that / apart from that", "pos": "Contrast Markers", "meaning": "Tuy nói vậy nhưng... / ngoại trừ điều đó ra thì...", "context": "Documentaries may excite specialists, but apart from that, they tend not to have wide appeal.", "paraphrase": "nevertheless / aside from that exception", "example": "Streaming platforms offer huge convenience; having said that, nothing beats watching a film in a cinema."}, {"book": "speaking", "unit": 7, "unitTitle": "Unit 7: The world's your oyster (Parts 2 & 3)", "cat": "Spotlight", "term": "city break / package holiday / out of season", "pos": "Tourism Collocations", "meaning": "kỳ nghỉ ngắn ngày ở thành phố / tour trọn gói / trái mùa du lịch", "context": "A three-night stay in Paris is a city break; spring and autumn are out of season.", "paraphrase": "short urban getaway / all-inclusive trip / off-peak", "example": "Travelling out of season is much cheaper and lets you avoid crowds at major landmarks."}, {"book": "speaking", "unit": 7, "unitTitle": "Unit 7: The world's your oyster (Parts 2 & 3)", "cat": "Word-building", "term": "You get what you pay for (Impersonal 'you')", "pos": "Proverb / Generalizing", "meaning": "Tiền nào của nấy (dùng 'you' để nói chung về trải nghiệm)", "context": "In most hotels, you can't check in until the early afternoon.", "paraphrase": "higher cost generally brings better quality", "example": "When booking budget flights, you get what you pay for in terms of legroom and baggage."}, {"book": "speaking", "unit": 7, "unitTitle": "Unit 7: The world's your oyster (Parts 2 & 3)", "cat": "Paraphrase", "term": "The world's your oyster", "pos": "Idiom", "meaning": "Cả thế giới nằm trong tầm tay bạn (bạn có thể đi bất cứ đâu, làm bất cứ gì)", "context": "Unit 7 title: The world's your oyster — talking about travel and global opportunities.", "paraphrase": "you have unlimited opportunities to travel and succeed", "example": "Once you speak fluent English and graduate, the world's your oyster."}, {"book": "speaking", "unit": 7, "unitTitle": "Unit 7: The world's your oyster (Parts 2 & 3)", "cat": "Bài mẫu", "term": "responsible tourism", "pos": "Adj + N", "meaning": "du lịch có trách nhiệm (tôn trọng văn hóa và môi trường địa phương)", "context": "Responsible tourism means behaving in a way which benefits the local culture or doesn't harm it.", "paraphrase": "ethical and sustainable travel", "example": "Practising responsible tourism includes supporting locally owned restaurants and conserving water."}, {"book": "speaking", "unit": 8, "unitTitle": "Unit 8: Getting things sorted out (Listening 1-2)", "cat": "Spotlight", "term": "runs alongside / is on the far side of / adjoining", "pos": "Map Location Phrases", "meaning": "chạy dọc theo / nằm ở phía bên kia của / tiếp giáp liền kề", "context": "The path runs alongside the river; the overspill car park is on the far side of the pool.", "paraphrase": "next to / across from / connected to", "example": "In Listening Section 2 map tasks, listen carefully for prepositions like 'adjoining' and 'far side of'."}, {"book": "speaking", "unit": 8, "unitTitle": "Unit 8: Getting things sorted out (Listening 1-2)", "cat": "Word-building", "term": "one way / return / expiry date / stalls & circle", "pos": "Practical Transaction Terms", "meaning": "vé một chiều / vé khứ hồi / ngày hết hạn / ghế tầng trệt & ban công rạp hát", "context": "Train ticket price: €17.80 one way, €32.20 return; Circle seats are €34.50.", "paraphrase": "single ticket / round-trip / valid until", "example": "Always double-check whether the speaker mentions a one-way or return fare in Section 1."}, {"book": "speaking", "unit": 8, "unitTitle": "Unit 8: Getting things sorted out (Listening 1-2)", "cat": "Paraphrase", "term": "overspill parking area -> overflow car park", "pos": "Listening Map Paraphrase", "meaning": "bãi đỗ xe phụ (khi bãi chính đầy)", "context": "Audio says 'overspill parking area', while the map option says 'overflow car park'.", "paraphrase": "extra parking space", "example": "Expect synonyms between the audio recording and the printed map labels in Section 2."}, {"book": "speaking", "unit": 8, "unitTitle": "Unit 8: Getting things sorted out (Listening 1-2)", "cat": "Bài mẫu", "term": "advance reservations / booking reference number", "pos": "Listening Section 1 Chunks", "meaning": "đặt chỗ trước / mã số xác nhận đặt chỗ", "context": "They take advance reservations, and send a booking reference number to show the driver.", "paraphrase": "pre-booking / confirmation code", "example": "You must present your booking reference number at the reception desk upon arrival."}, {"book": "speaking", "unit": 9, "unitTitle": "Unit 9: Looking at the bigger picture (Listening 3-4)", "cat": "Spotlight", "term": "hand in / hand back / fall behind with / catch up with", "pos": "Academic Phrasal Verbs", "meaning": "nộp bài / trả bài đã chấm / bị tụt lại phía sau / theo kịp bài vở", "context": "If you don't go to lectures, you'll fall behind with the work and have to catch up.", "paraphrase": "submit / return graded work / lag behind / get up to date", "example": "Students must hand in their dissertations before the Friday deadline."}, {"book": "speaking", "unit": 9, "unitTitle": "Unit 9: Looking at the bigger picture (Listening 3-4)", "cat": "Spotlight", "term": "You've hit the nail on the head / That's not really the point though", "pos": "Agreeing & Disagreeing", "meaning": "Bạn nói trúng phóc trọng tâm rồi / Nhưng đó không hẳn là vấn đề chính", "context": "In Section 3, listen for phrases showing whether the tutor agrees or disagrees.", "paraphrase": "You are completely right / That misses the main issue", "example": "When the tutor says 'I see what you mean, but...', a contrasting correction is about to follow."}, {"book": "speaking", "unit": 9, "unitTitle": "Unit 9: Looking at the bigger picture (Listening 3-4)", "cat": "Word-building", "term": "consists of / governed by / principally / undoubtedly", "pos": "Academic Lecture Register", "meaning": "bao gồm / được chi phối bởi / chủ yếu là / không còn nghi ngờ gì", "context": "Listening Section 4 uses formal academic words like 'principally' and 'consists of'.", "paraphrase": "is made up of / controlled by / mainly / certainly", "example": "The lecture principally examined how climate shifts govern desert expansion."}, {"book": "speaking", "unit": 9, "unitTitle": "Unit 9: Looking at the bigger picture (Listening 3-4)", "cat": "Paraphrase", "term": "coincide with / penultimate paragraph", "pos": "Section 3 Paraphrases", "meaning": "trùng lịch với / đoạn văn áp chót (kế cuối)", "context": "The seminars coincide with Nineteenth-century poetry; the error is in the penultimate paragraph.", "paraphrase": "clash on the timetable / second-to-last paragraph", "example": "I couldn't attend both workshops because their schedules coincided."}, {"book": "speaking", "unit": 9, "unitTitle": "Unit 9: Looking at the bigger picture (Listening 3-4)", "cat": "Bài mẫu", "term": "get the hang of it / sense an argument developing", "pos": "Tutorial Dialogue Chunks", "meaning": "nắm bắt được cách làm / cảm nhận được mạch lập luận đang phát triển", "context": "I'm sure you'll get the hang of it soon, but I didn't really sense an argument developing.", "paraphrase": "master the technique / see a logical flow of ideas", "example": "Once you practise Linearthinking daily, you will quickly get the hang of it."}];
+
+    const BOOKS_META = {
+      writing: {
+        name: "IELTS Advantage Writing Skills",
+        short: "Writing Skills",
+        color: "emerald",
+        totalUnits: 9,
+        badgeClass: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25"
+      },
+      reading: {
+        name: "IELTS Advantage Reading Skills",
+        short: "Reading Skills",
+        color: "indigo",
+        totalUnits: 10,
+        badgeClass: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/25"
+      },
+      speaking: {
+        name: "IELTS Advantage Speaking & Listening Skills",
+        short: "Speaking & Listening",
+        color: "amber",
+        totalUnits: 9,
+        badgeClass: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/25"
+      }
+    };
+
+    const CAT_STYLES = {
+      "Spotlight": { icon: "✨", cls: "bg-sky-500/15 text-sky-600 dark:text-sky-300 border-sky-500/25" },
+      "Word-building": { icon: "🧱", cls: "bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-500/25" },
+      "Paraphrase": { icon: "🔄", cls: "bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/25" },
+      "Bài mẫu": { icon: "📝", cls: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/25" }
+    };
+
+    const SRS_LEVELS = {
+      new: { label: "Chưa học", days: 0, color: "bg-slate-500/15 text-slate-500 dark:text-slate-400" },
+      D1: { label: "Mốc D1", days: 1, color: "bg-rose-500/15 text-rose-600 dark:text-rose-400" },
+      D3: { label: "Mốc D3", days: 3, color: "bg-amber-500/15 text-amber-600 dark:text-amber-400" },
+      D7: { label: "Mốc D7", days: 7, color: "bg-sky-500/15 text-sky-600 dark:text-sky-400" },
+      D21: { label: "Mốc D21", days: 21, color: "bg-purple-500/15 text-purple-600 dark:text-purple-400" },
+      Mastered: { label: "Đã thuộc", days: 60, color: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" }
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT, LOCALSTORAGE & CLOUDFLARE KV AUTO-SYNC
+    // =========================================================================
+    const STORAGE_KEY = "ielts_advantage_srs_v1";
+    const CLOUD_SYNC_API = "https://ielts-sync-api.tranduy070107.workers.dev";
+    const SRS_RANK = { new: 0, D1: 1, D3: 2, D7: 3, D21: 4, Mastered: 5 };
+
+    function todayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().split("T")[0];
+    }
+
+    let state = {
+      cards: [],
+      xp: 0,
+      streak: 1,
+      lastStudyDate: todayStr(),
+      doneToday: 0,
+      doneDate: todayStr(),
+      totalReviews: 0,
+      correctReviews: 0,
+      updatedAt: 0,
+      settings: {
+        theme: "dark",
+        sound: true,
+        accent: "en-GB",
+        rate: 1,
+        examDate: "2027-01-23",
+        dailyGoal: 20,
+        syncId: "duy-ielts-2027"
+      }
+    };
+
+    let currentTab = "study";
+    let selectedBook = "writing";
+    let studyMode = "mix"; // mix | flashcard | cloze | quiz | dictation
+    let studyQueue = [];
+    let queueIndex = 0;
+    let cardFlipped = false;
+    let answerChecked = false;
+    let activeCardMode = "flashcard";
+    let comboCount = 0;
+    let currentUnitModal = { book: "writing", unit: 1, cat: "all" };
+
+    // Cloud Sync Runtime State
+    let syncPushTimer = null;
+    let isSyncing = false;
+    let lastSyncedTime = null;
+
+    // Focus Timer (15 mins)
+    let timerSeconds = 15 * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    function mergeCurriculumIntoState() {
+      const existingMap = new Map(state.cards.map(c => [c.id, c]));
+      BASE_CURRICULUM.forEach((item, idx) => {
+        const id = `${item.book}_u${item.unit}_${idx}`;
+        if (!existingMap.has(id)) {
+          const isStarter = item.unit === 1;
+          existingMap.set(id, {
+            ...item,
+            id,
+            srs: isStarter ? "D1" : "new",
+            nextReview: isStarter ? todayStr(0) : null,
+            reps: 0,
+            lapses: 0
+          });
+        }
+      });
+      state.cards = Array.from(existingMap.values());
+    }
+
+    function checkDailyCounters() {
+      const today = todayStr(0);
+      const yesterday = todayStr(-1);
+      if (state.doneDate !== today) {
+        state.doneToday = 0;
+        state.doneDate = today;
+      }
+      if (state.lastStudyDate !== today && state.lastStudyDate !== yesterday) {
+        state.streak = 1;
+      }
+    }
+
+    function initApp() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed, settings: { ...state.settings, ...(parsed.settings || {}) } };
+        } catch (e) { console.error(e); }
+      }
+      if (!state.settings.syncId) state.settings.syncId = "duy-ielts-2027";
+
+      mergeCurriculumIntoState();
+      checkDailyCounters();
+      applyTheme();
+      syncSettingsUI();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHUD();
+      updateSyncUI("idle", state.settings.syncId);
+      buildStudyQueue(true);
+      switchTab("study");
+
+      // Auto-pull latest progress from Cloudflare KV on startup
+      pullFromCloud(true);
+    }
+
+    function saveState(skipCloudPush = false) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHUD();
+      if (!skipCloudPush) {
+        scheduleCloudPush();
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (syncPushTimer) clearTimeout(syncPushTimer);
+      updateSyncUI("pending", "Chờ lưu...");
+      syncPushTimer = setTimeout(() => {
+        pushToCloud(true);
+      }, 900);
+    }
+
+    function updateSyncUI(status, text) {
+      const iconEl = document.getElementById("cloud-sync-icon");
+      const labelEl = document.getElementById("cloud-sync-label");
+      const btnEl = document.getElementById("cloud-sync-btn");
+      const modalStatus = document.getElementById("sync-modal-status");
+      const modalTime = document.getElementById("sync-modal-time");
+
+      if (!iconEl || !labelEl || !btnEl) return;
+
+      if (status === "syncing" || status === "pending") {
+        iconEl.textContent = "🔄";
+        labelEl.textContent = text || "Đang đồng bộ...";
+        btnEl.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-300 text-xs font-bold transition";
+        if (modalStatus) { modalStatus.textContent = "Đang đồng bộ..."; modalStatus.className = "font-extrabold text-amber-500"; }
+      } else if (status === "ok") {
+        iconEl.textContent = "☁️";
+        labelEl.textContent = state.settings.syncId || "Đã đồng bộ";
+        btnEl.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-bold transition";
+        if (modalStatus) { modalStatus.textContent = "Đã khớp Cloudflare KV ✓"; modalStatus.className = "font-extrabold text-emerald-500"; }
+        if (modalTime && lastSyncedTime) { modalTime.textContent = lastSyncedTime; }
+      } else if (status === "error") {
+        iconEl.textContent = "⚠️";
+        labelEl.textContent = "Offline";
+        btnEl.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs font-bold transition";
+        if (modalStatus) { modalStatus.textContent = "Lỗi mạng (đang lưu tạm trên máy)"; modalStatus.className = "font-extrabold text-rose-500"; }
+      } else {
+        iconEl.textContent = "☁️";
+        labelEl.textContent = state.settings.syncId || "Cloud Sync";
+      }
+    }
+
+    function mergeCloudState(cloud) {
+      if (!cloud || !Array.isArray(cloud.cards)) return false;
+
+      // Smart card-level merge so higher SRS progress & custom cards are never lost
+      const mergedMap = new Map();
+      state.cards.forEach(c => mergedMap.set(c.id, { ...c }));
+
+      cloud.cards.forEach(cc => {
+        const local = mergedMap.get(cc.id);
+        if (!local) {
+          mergedMap.set(cc.id, { ...cc });
+        } else {
+          const cloudIsNewer = (cloud.updatedAt || 0) > (state.updatedAt || 0);
+          const cloudHigherRank = (SRS_RANK[cc.srs] || 0) > (SRS_RANK[local.srs] || 0);
+          const cloudMoreReps = (cc.reps || 0) > (local.reps || 0);
+          if (cloudHigherRank || cloudMoreReps || (cloudIsNewer && cc.srs !== "new")) {
+            mergedMap.set(cc.id, { ...local, ...cc });
+          }
+        }
+      });
+
+      state.cards = Array.from(mergedMap.values());
+      state.xp = Math.max(state.xp || 0, cloud.xp || 0);
+      state.totalReviews = Math.max(state.totalReviews || 0, cloud.totalReviews || 0);
+      state.correctReviews = Math.max(state.correctReviews || 0, cloud.correctReviews || 0);
+      if ((cloud.updatedAt || 0) > (state.updatedAt || 0)) {
+        state.streak = Math.max(state.streak || 1, cloud.streak || 1);
+        if (cloud.doneDate === todayStr(0)) {
+          state.doneToday = Math.max(state.doneToday || 0, cloud.doneToday || 0);
+          state.doneDate = cloud.doneDate;
+        }
+        state.lastStudyDate = cloud.lastStudyDate || state.lastStudyDate;
+        state.updatedAt = cloud.updatedAt;
+      }
+      mergeCurriculumIntoState();
+      checkDailyCounters();
+      return true;
+    }
+
+    async function pullFromCloud(silent = true) {
+      const syncId = (state.settings.syncId || "").trim();
+      if (!syncId || isSyncing) return;
+      isSyncing = true;
+      updateSyncUI("syncing", "Đang tải...");
+      try {
+        const res = await fetch(`${CLOUD_SYNC_API}?id=${encodeURIComponent(syncId)}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data && data.empty) {
+          // Cloud slot is empty -> seed it with current local data
+          isSyncing = false;
+          await pushToCloud(true);
+          return;
+        }
+
+        if (data && Array.isArray(data.cards)) {
+          const prevUpdated = state.updatedAt || 0;
+          mergeCloudState(data);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          lastSyncedTime = new Date().toLocaleTimeString("vi-VN");
+          updateHUD();
+          updateSyncUI("ok");
+          if (currentTab === "units") renderUnitsView();
+          if (currentTab === "vault") renderVault();
+          if (currentTab === "stats") renderStats();
+          if (!silent || (data.updatedAt || 0) > prevUpdated) {
+            buildStudyQueue(false);
+            if (!silent) showToast(`☁️ Đã đồng bộ dữ liệu mới nhất từ mã "${syncId}"!`);
+          }
+        } else {
+          updateSyncUI("ok");
+        }
+      } catch (err) {
+        console.error("Cloud pull error:", err);
+        updateSyncUI("error");
+        if (!silent) showToast("⚠️ Không kết nối được Cloudflare KV. Kiểm tra mạng!");
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function pushToCloud(silent = true) {
+      const syncId = (state.settings.syncId || "").trim();
+      if (!syncId) return;
+      updateSyncUI("syncing", "Đang lưu...");
+      try {
+        const res = await fetch(`${CLOUD_SYNC_API}?id=${encodeURIComponent(syncId)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        lastSyncedTime = new Date().toLocaleTimeString("vi-VN");
+        updateSyncUI("ok");
+        if (!silent) showToast(`☁️ Đã lưu toàn bộ tiến độ lên Cloudflare (${syncId})!`);
+      } catch (err) {
+        console.error("Cloud push error:", err);
+        updateSyncUI("error");
+        if (!silent) showToast("⚠️ Lỗi đẩy dữ liệu lên Cloud!");
+      }
+    }
+
+    function openSyncModal() {
+      document.getElementById("sync-id-input").value = state.settings.syncId || "duy-ielts-2027";
+      if (lastSyncedTime) {
+        document.getElementById("sync-modal-time").textContent = lastSyncedTime;
+      }
+      document.getElementById("sync-modal").classList.remove("hidden");
+    }
+
+    function closeSyncModal() {
+      document.getElementById("sync-modal").classList.add("hidden");
+    }
+
+    async function saveSyncId() {
+      const raw = document.getElementById("sync-id-input").value.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-");
+      if (!raw) {
+        showToast("⚠️ Vui lòng nhập Mã đồng bộ hợp lệ!");
+        return;
+      }
+      state.settings.syncId = raw;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateSyncUI("syncing", "Đang nối...");
+      await pullFromCloud(false);
+    }
+
+    // Auto-sync when returning to app tab on mobile/desktop
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        pullFromCloud(true);
+      }
+    });
+
+    // =========================================================================
+    // 3. AUDIO ENGINE (WEB AUDIO SFX + WEB SPEECH TTS)
+    // =========================================================================
+    let audioCtx = null;
+    function playTone(freqs, duration = 0.12, type = "sine") {
+      if (!state.settings.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, now + i * 0.07);
+          gain.gain.setValueAtTime(0.08, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + duration);
+        });
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt không hỗ trợ đọc giọng nói.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      // Clean slash alternatives for smoother speech
+      const clean = text.replace(/\//g, " or ").replace(/\(.*?\)/g, "").trim();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = state.settings.accent || "en-GB";
+      utter.rate = parseFloat(state.settings.rate || 1);
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang.includes(utter.lang));
+      if (match) utter.voice = match;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // 4. HUD, THEME, TIMER & NAVIGATION
+    // =========================================================================
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.settings.theme === "dark") {
+        html.classList.add("dark");
+        document.getElementById("theme-btn").textContent = "☀️";
+      } else {
+        html.classList.remove("dark");
+        document.getElementById("theme-btn").textContent = "🌙";
+      }
+      document.getElementById("sound-btn").textContent = state.settings.sound ? "🔊" : "🔇";
+    }
+
+    function toggleTheme() {
+      state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    }
+
+    function toggleSound() {
+      state.settings.sound = !state.settings.sound;
+      applyTheme();
+      saveState();
+      if (state.settings.sound) playTone([523.25, 659.25], 0.15);
+    }
+
+    function syncSettingsUI() {
+      document.getElementById("voice-accent").value = state.settings.accent;
+      document.getElementById("voice-rate").value = String(state.settings.rate);
+      document.getElementById("setting-exam-date").value = state.settings.examDate;
+      document.getElementById("setting-daily-goal").value = String(state.settings.dailyGoal);
+    }
+
+    function saveSettings() {
+      state.settings.accent = document.getElementById("voice-accent").value;
+      state.settings.rate = parseFloat(document.getElementById("voice-rate").value);
+      state.settings.examDate = document.getElementById("setting-exam-date").value;
+      state.settings.dailyGoal = parseInt(document.getElementById("setting-daily-goal").value, 10);
+      saveState();
+      showToast("✅ Đã lưu cài đặt!");
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timer-btn");
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.classList.remove("ring-2", "ring-indigo-400");
+        showToast("⏸️ Đã tạm dừng đồng hồ 15 phút");
+      } else {
+        timerRunning = true;
+        btn.classList.add("ring-2", "ring-indigo-400");
+        showToast("▶️ Bắt đầu phiên tập trung 15 phút!");
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+            const s = String(timerSeconds % 60).padStart(2, "0");
+            document.getElementById("hud-timer").textContent = `${m}:${s}`;
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerSeconds = 15 * 60;
+            document.getElementById("hud-timer").textContent = "15:00";
+            playTone([523, 659, 784, 1046], 0.3);
+            fireConfetti();
+            showToast("🎉 Hoàn thành 15 phút tập trung! Nghỉ mắt nhé!");
+          }
+        }, 1000);
+      }
+    }
+
+    function getDueCards() {
+      const today = todayStr(0);
+      return state.cards.filter(c => c.srs !== "new" && c.nextReview && c.nextReview <= today);
+    }
+
+    function updateHUD() {
+      const dueCount = getDueCards().length;
+      document.getElementById("hud-streak").textContent = state.streak;
+      document.getElementById("hud-xp").textContent = `${state.xp} XP`;
+      document.getElementById("nav-due-badge").textContent = dueCount;
+      document.getElementById("mob-due-badge").textContent = dueCount;
+      document.getElementById("stat-due-today").textContent = dueCount;
+      document.getElementById("stat-done-today").textContent = `${state.doneToday}/${state.settings.dailyGoal}`;
+
+      const pct = Math.min(100, Math.round((state.doneToday / state.settings.dailyGoal) * 100));
+      document.getElementById("daily-goal-bar").style.width = `${pct}%`;
+
+      // Exam countdown
+      if (state.settings.examDate) {
+        const diff = Math.ceil((new Date(state.settings.examDate) - new Date()) / (1000 * 60 * 60 * 24));
+        const formatted = state.settings.examDate.split("-").reverse().join("/");
+        document.getElementById("exam-countdown-text").textContent =
+          diff > 0 ? `Thi ${formatted} (Còn ${diff} ngày)` : `Mục tiêu thi: ${formatted}`;
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ["study", "units", "vault", "stats"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? "nav-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-indigo-600 text-white shadow-md shadow-indigo-500/20 flex items-center gap-2"
+          : "nav-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 flex items-center gap-2";
+      });
+      document.querySelectorAll(".mob-nav-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? "mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 relative"
+          : "mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-slate-500 dark:text-slate-400 relative";
+      });
+
+      if (tab === "units") renderUnitsView();
+      if (tab === "vault") renderVault();
+      if (tab === "stats") renderStats();
+    }
+
+    // =========================================================================
+    // 5. SPACED REPETITION ENGINE & 4 INTERACTIVE PRACTICE MODES
+    // =========================================================================
+    function setStudyMode(mode) {
+      studyMode = mode;
+      document.querySelectorAll(".mode-btn").forEach(b => {
+        const active = b.dataset.mode === mode;
+        b.className = active
+          ? "mode-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-sm transition"
+          : "mode-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+      });
+      if (studyQueue.length > 0) {
+        prepareCurrentCard();
+      }
+    }
+
+    function buildStudyQueue(resetIndex = false) {
+      const filter = document.getElementById("study-queue-filter").value;
+      const today = todayStr(0);
+      let pool = [];
+
+      if (filter === "due") {
+        // Priority 1: Due cards
+        const due = state.cards.filter(c => c.srs !== "new" && c.nextReview && c.nextReview <= today);
+        // Priority 2: If fewer than 10 due, pull next unlearned cards in unit progression
+        if (due.length < 10) {
+          const nextNew = state.cards.filter(c => c.srs === "new").slice(0, 10 - due.length);
+          pool = [...due, ...nextNew];
+        } else {
+          pool = due;
+        }
+      } else if (filter === "hard") {
+        pool = state.cards.filter(c => c.srs === "D1" || c.lapses > 0);
+      } else {
+        // Specific book: due cards in that book + next new cards in unit order
+        const bookDue = state.cards.filter(c => c.book === filter && c.srs !== "new" && c.nextReview <= today);
+        const bookNew = state.cards.filter(c => c.book === filter && c.srs === "new").slice(0, 12);
+        pool = [...bookDue, ...bookNew];
+      }
+
+      // Shuffle slightly within priority tiers
+      studyQueue = pool;
+      if (resetIndex) queueIndex = 0;
+      setStudyMode(studyMode);
+    }
+
+    function startUnitSession(book, unit) {
+      closeUnitModal();
+      switchTab("study");
+      const unitCards = state.cards.filter(c => c.book === book && c.unit === unit);
+      // Activate any 'new' cards in this unit into D1 so they enter the SRS lifecycle
+      let activated = 0;
+      unitCards.forEach(c => {
+        if (c.srs === "new") {
+          c.srs = "D1";
+          c.nextReview = todayStr(0);
+          activated++;
+        }
+      });
+      if (activated > 0) {
+        saveState();
+        showToast(`🚀 Đã mở khóa ${activated} cụm từ Unit ${unit} vào lịch SRS!`);
+      }
+      studyQueue = unitCards;
+      queueIndex = 0;
+      prepareCurrentCard();
+    }
+
+    function prepareCurrentCard() {
+      cardFlipped = false;
+      answerChecked = false;
+      const arena = document.getElementById("study-arena");
+
+      if (studyQueue.length === 0 || queueIndex >= studyQueue.length) {
+        arena.innerHTML = `
+          <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center space-y-4 shadow-lg animate-pop">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-3xl">🏆</div>
+            <h3 class="text-xl font-extrabold">Tuyệt vời! Bạn đã hoàn thành hàng đợi ôn tập!</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+              Tất cả từ đến hạn hôm nay đã được cập nhật mốc lặp lại ngắt quãng (D1 → D3 → D7 → D21). Bạn có thể học tiếp Unit mới trong 3 cuốn sách.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="switchTab('units')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-md">
+                📚 Mở khóa Unit tiếp theo
+              </button>
+              <button onclick="practiceAhead()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-extrabold">
+                🔄 Ôn luyện thêm 10 thẻ ngẫu nhiên
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const card = studyQueue[queueIndex];
+      const modes = ["flashcard", "cloze", "quiz", "dictation"];
+      activeCardMode = studyMode === "mix" ? modes[queueIndex % modes.length] : studyMode;
+
+      const bookMeta = BOOKS_META[card.book];
+      const catMeta = CAT_STYLES[card.cat] || CAT_STYLES["Spotlight"];
+      const srsMeta = SRS_LEVELS[card.srs] || SRS_LEVELS["new"];
+
+      const headerBar = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/70 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${bookMeta.badgeClass}">${bookMeta.short}</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${card.unitTitle}</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${catMeta.cls}">${catMeta.icon} ${card.cat}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${srsMeta.color}">${srsMeta.label}</span>
+            <span class="text-xs font-mono font-bold text-slate-400">${queueIndex + 1}/${studyQueue.length}</span>
+          </div>
+        </div>
+      `;
+
+      if (activeCardMode === "flashcard") {
+        renderFlashcardMode(arena, card, headerBar);
+      } else if (activeCardMode === "cloze") {
+        renderClozeMode(arena, card, headerBar);
+      } else if (activeCardMode === "quiz") {
+        renderQuizMode(arena, card, headerBar);
+      } else if (activeCardMode === "dictation") {
+        renderDictationMode(arena, card, headerBar);
+      }
+    }
+
+    // --- MODE A: ACTIVE RECALL FLASHCARD ---
+    function renderFlashcardMode(arena, card, headerBar) {
+      arena.innerHTML = `
+        <div class="bg-white dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5 animate-pop">
+          ${headerBar}
+
+          <!-- Front Prompt (Active Recall - Hides target term first) -->
+          <div id="fc-front" class="py-6 px-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-indigo-500/10 text-indigo-500">${card.pos}</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white leading-snug">
+              "${card.meaning}"
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              🔄 Paraphrase gợi ý: <span class="font-semibold text-amber-600 dark:text-amber-400">${card.paraphrase}</span>
+            </p>
+            <div class="pt-2">
+              <button onclick="revealFlashcard()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold shadow-lg shadow-indigo-500/25 transition">
+                👁️ Lật thẻ xem Collocation chuẩn (Space)
+              </button>
+            </div>
+          </div>
+
+          <!-- Back Answer (Hidden until flipped) -->
+          <div id="fc-back" class="hidden space-y-4 animate-pop">
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-purple-500/10 to-emerald-500/10 border border-indigo-500/25">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-mono font-bold text-indigo-500 uppercase">${card.pos}</span>
+                  <h3 class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-300 mt-0.5">${card.term}</h3>
+                  <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">${card.meaning}</p>
+                </div>
+                <button onclick="speakText('${escapeQuotes(card.term)}')" class="p-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shrink-0" title="Nghe phát âm cụm từ">
+                  🔊
+                </button>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-200/60 dark:border-slate-700/60 text-xs">
+                <span class="font-bold text-amber-600 dark:text-amber-400">🔄 Paraphrase:</span>
+                <span class="text-slate-600 dark:text-slate-300">${card.paraphrase}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
+                <div class="flex items-center justify-between font-bold text-slate-400">
+                  <span>📖 Ngữ cảnh trong sách</span>
+                  <button onclick="speakText('${escapeQuotes(card.context)}')" class="text-indigo-500 hover:underline">🔊 Nghe</button>
+                </div>
+                <p class="text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${highlightTerm(card.context, card.term)}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
+                <div class="flex items-center justify-between font-bold text-emerald-500">
+                  <span>✍️ Câu ứng dụng Band 6.0+</span>
+                  <button onclick="speakText('${escapeQuotes(card.example)}')" class="text-emerald-500 hover:underline">🔊 Nghe</button>
+                </div>
+                <p class="text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${highlightTerm(card.example, card.term)}</p>
+              </div>
+            </div>
+
+            ${renderRatingButtons(card)}
+          </div>
+        </div>
+      `;
+    }
+
+    function revealFlashcard() {
+      cardFlipped = true;
+      document.getElementById("fc-front").classList.add("hidden");
+      document.getElementById("fc-back").classList.remove("hidden");
+      const card = studyQueue[queueIndex];
+      speakText(card.term);
+    }
+
+    // --- MODE B: CLOZE GAP-FILL ---
+    function renderClozeMode(arena, card, headerBar) {
+      const masked = maskSentence(card.context, card.term);
+      arena.innerHTML = `
+        <div class="bg-white dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5 animate-pop">
+          ${headerBar}
+          <div class="space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-500">✍️ Điền cụm từ chuẩn vào câu gốc</div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-base sm:text-lg font-semibold leading-relaxed">
+              ${masked}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300 font-bold">Gợi ý nghĩa: ${card.meaning}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">${card.pos}</span>
+            </div>
+          </div>
+
+          <div id="cloze-input-area" class="space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="cloze-answer" onkeydown="if(event.key==='Enter') checkCloze()" placeholder="Gõ cụm từ tiếng Anh chính xác..." autocomplete="off" class="flex-1 bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-2xl px-4 py-3 text-sm font-bold focus:outline-none" />
+              <button onclick="checkCloze()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold shadow-lg shadow-indigo-500/20">
+                Kiểm tra (Enter)
+              </button>
+            </div>
+          </div>
+
+          <div id="cloze-feedback" class="hidden space-y-4"></div>
+        </div>
+      `;
+      setTimeout(() => document.getElementById("cloze-answer")?.focus(), 80);
+    }
+
+    function checkCloze() {
+      if (answerChecked) return;
+      answerChecked = true;
+      const card = studyQueue[queueIndex];
+      const userVal = (document.getElementById("cloze-answer").value || "").trim();
+      const targetClean = card.term.split("/")[0].replace(/\(.*?\)/g, "").trim().toLowerCase();
+      const isRight = normalizeStr(userVal) === normalizeStr(targetClean) ||
+                      card.term.toLowerCase().split("/").some(alt => normalizeStr(alt.trim()) === normalizeStr(userVal));
+
+      if (isRight) {
+        playTone([523.25, 659.25, 783.99], 0.14);
+        comboCount++;
+      } else {
+        playTone([220, 185], 0.18, "sawtooth");
+        comboCount = 0;
+      }
+      speakText(card.term);
+
+      document.getElementById("cloze-input-area").classList.add("hidden");
+      const fb = document.getElementById("cloze-feedback");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="p-4 rounded-2xl border ${isRight ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'} space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold ${isRight ? 'text-emerald-500' : 'text-rose-500'}">
+              ${isRight ? '🎉 Chính xác tuyệt đối!' : '❌ Chưa khớp — Xem đối chiếu bên dưới'}
+            </span>
+            <button onclick="speakText('${escapeQuotes(card.context)}')" class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-xs font-bold">🔊 Nghe câu gốc</button>
+          </div>
+          ${!isRight ? `<div class="text-xs text-slate-500">Bạn gõ: <span class="line-through text-rose-500 font-bold">${escapeHtml(userVal || "(bỏ trống)")}</span></div>` : ""}
+          <div class="text-base font-extrabold text-indigo-600 dark:text-indigo-300">Đáp án chuẩn: ${card.term}</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${highlightTerm(card.context, card.term)}</p>
+        </div>
+        ${renderRatingButtons(card, isRight)}
+      `;
+    }
+
+    // --- MODE C: 4-OPTION PARAPHRASE & COLLOCATION QUIZ ---
+    function renderQuizMode(arena, card, headerBar) {
+      // Pick 3 distractors from other cards
+      const others = state.cards.filter(c => c.id !== card.id);
+      const shuffled = others.sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [...shuffled, card].sort(() => Math.random() - 0.5);
+
+      arena.innerHTML = `
+        <div class="bg-white dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5 animate-pop">
+          ${headerBar}
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">⚡ Chọn Collocation / Paraphrase khớp nghĩa</div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <h3 class="text-lg sm:text-xl font-extrabold">"${card.meaning}"</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tương đương với: <span class="font-bold text-indigo-500">${card.paraphrase}</span></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="quiz-options">
+            ${options.map((opt, i) => `
+              <button onclick="selectQuizOption('${opt.id}', this)" class="quiz-opt text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-800/50 transition flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-extrabold flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span>
+                <div>
+                  <div class="font-extrabold text-sm">${opt.term}</div>
+                  <div class="text-[11px] text-slate-400 font-mono mt-0.5">${opt.pos}</div>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+
+          <div id="quiz-feedback" class="hidden space-y-4"></div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(chosenId, btnEl) {
+      if (answerChecked) return;
+      answerChecked = true;
+      const card = studyQueue[queueIndex];
+      const isRight = chosenId === card.id;
+
+      document.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent.includes(card.term)) {
+          btn.classList.add("border-emerald-500", "bg-emerald-500/15");
+        }
+      });
+
+      if (isRight) {
+        playTone([523.25, 659.25, 783.99], 0.14);
+        comboCount++;
+      } else {
+        btnEl.classList.add("border-rose-500", "bg-rose-500/15", "animate-shake");
+        playTone([220, 185], 0.18, "sawtooth");
+        comboCount = 0;
+      }
+      speakText(card.term);
+
+      const fb = document.getElementById("quiz-feedback");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+          <div class="font-bold text-slate-400">📖 Ví dụ trong sách:</div>
+          <p class="text-slate-700 dark:text-slate-200 font-medium">${highlightTerm(card.context, card.term)}</p>
+        </div>
+        ${renderRatingButtons(card, isRight)}
+      `;
+    }
+
+    // --- MODE D: LISTENING DICTATION ---
+    function renderDictationMode(arena, card, headerBar) {
+      const targetPhrase = card.term.split("/")[0].replace(/\(.*?\)/g, "").trim();
+      arena.innerHTML = `
+        <div class="bg-white dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5 animate-pop">
+          ${headerBar}
+          <div class="text-center py-5 px-4 rounded-2xl bg-gradient-to-br from-sky-500/10 to-indigo-500/10 border border-sky-500/20 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-500">🎧 Nghe và chép chính tả cụm từ</div>
+            <div class="flex justify-center gap-3">
+              <button onclick="speakText('${escapeQuotes(targetPhrase)}')" class="px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-extrabold shadow-lg shadow-sky-500/25 flex items-center gap-2">
+                🔊 Nghe cụm từ
+              </button>
+              <button onclick="speakText('${escapeQuotes(card.context)}')" class="px-4 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold">
+                🗣️ Nghe cả câu
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Cấu trúc gợi ý: <span class="font-mono font-bold">${card.pos}</span></p>
+          </div>
+
+          <div id="dict-input-area" class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="dict-answer" onkeydown="if(event.key==='Enter') checkDictation()" placeholder="Gõ lại cụm từ bạn vừa nghe..." autocomplete="off" class="flex-1 bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-2xl px-4 py-3 text-sm font-bold focus:outline-none" />
+            <button onclick="checkDictation()" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-extrabold shadow-md">
+              Kiểm tra
+            </button>
+          </div>
+
+          <div id="dict-feedback" class="hidden space-y-4"></div>
+        </div>
+      `;
+      setTimeout(() => {
+        speakText(targetPhrase);
+        document.getElementById("dict-answer")?.focus();
+      }, 180);
+    }
+
+    function checkDictation() {
+      if (answerChecked) return;
+      answerChecked = true;
+      const card = studyQueue[queueIndex];
+      const userVal = (document.getElementById("dict-answer").value || "").trim();
+      const targetClean = card.term.split("/")[0].replace(/\(.*?\)/g, "").trim().toLowerCase();
+      const isRight = normalizeStr(userVal) === normalizeStr(targetClean);
+
+      if (isRight) {
+        playTone([523.25, 659.25, 783.99], 0.14);
+        comboCount++;
+      } else {
+        playTone([220, 185], 0.18, "sawtooth");
+        comboCount = 0;
+      }
+
+      document.getElementById("dict-input-area").classList.add("hidden");
+      const fb = document.getElementById("dict-feedback");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="p-4 rounded-2xl border ${isRight ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'} space-y-1.5">
+          <div class="text-sm font-extrabold ${isRight ? 'text-emerald-500' : 'text-rose-500'}">
+            ${isRight ? '🎧 Tai nghe cực chuẩn!' : '❌ Sai chính tả / thiếu từ'}
+          </div>
+          ${!isRight ? `<div class="text-xs text-slate-500">Bạn nghe thành: <span class="line-through text-rose-500 font-bold">${escapeHtml(userVal || "(bỏ trống)")}</span></div>` : ""}
+          <div class="text-base font-extrabold text-indigo-600 dark:text-indigo-300">${card.term}</div>
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">Nghĩa: ${card.meaning}</div>
+        </div>
+        ${renderRatingButtons(card, isRight)}
+      `;
+    }
+
+    // --- 4-LEVEL SRS RATING BUTTONS (D1 -> D3 -> D7 -> D21 -> MASTERED) ---
+    function renderRatingButtons(card, autoHintRight = null) {
+      const nextGood = getNextSrsStage(card.srs, "good");
+      const nextEasy = getNextSrsStage(card.srs, "easy");
+      return `
+        <div class="pt-2 space-y-2">
+          <div class="text-[11px] font-bold text-slate-400 text-center">Đánh giá mức độ ghi nhớ để xếp lịch lặp lại ngắt quãng:</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="rateCard('again')" class="p-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-center transition">
+              <div class="text-xs font-extrabold">🔴 Quên / Sai</div>
+              <div class="text-[10px] opacity-80 mt-0.5">Về D1 (+1 ngày)</div>
+            </button>
+            <button onclick="rateCard('hard')" class="p-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-center transition">
+              <div class="text-xs font-extrabold">🟡 Nhớ chậm</div>
+              <div class="text-[10px] opacity-80 mt-0.5">Giữ ${card.srs === 'new' ? 'D1' : card.srs} (+1 ngày)</div>
+            </button>
+            <button onclick="rateCard('good')" class="p-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border-2 border-emerald-500/40 text-emerald-600 dark:text-emerald-300 text-center transition">
+              <div class="text-xs font-extrabold">🟢 Nhớ tốt</div>
+              <div class="text-[10px] opacity-80 mt-0.5">Lên ${nextGood} (+${SRS_LEVELS[nextGood].days}n)</div>
+            </button>
+            <button onclick="rateCard('easy')" class="p-3 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-center transition">
+              <div class="text-xs font-extrabold">🚀 Bật ra &lt;3s</div>
+              <div class="text-[10px] opacity-80 mt-0.5">Vượt cấp ${nextEasy} (+${SRS_LEVELS[nextEasy].days}n)</div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getNextSrsStage(current, rating) {
+      const order = ["D1", "D3", "D7", "D21", "Mastered"];
+      const idx = order.indexOf(current === "new" ? "D1" : current);
+      if (rating === "again") return "D1";
+      if (rating === "hard") return order[Math.max(0, idx)];
+      if (rating === "good") return order[Math.min(order.length - 1, idx + 1)];
+      if (rating === "easy") return order[Math.min(order.length - 1, idx + 2)];
+      return "D1";
+    }
+
+    function rateCard(rating) {
+      const card = studyQueue[queueIndex];
+      if (!card) return;
+
+      const nextStage = getNextSrsStage(card.srs, rating);
+      const intervalDays = rating === "hard" ? 1 : SRS_LEVELS[nextStage].days;
+
+      card.srs = nextStage;
+      card.nextReview = todayStr(intervalDays);
+      card.reps = (card.reps || 0) + 1;
+      if (rating === "again") card.lapses = (card.lapses || 0) + 1;
+
+      // Update Gamification Stats
+      state.totalReviews++;
+      state.doneToday++;
+      const today = todayStr(0);
+      if (state.lastStudyDate === todayStr(-1)) {
+        state.streak++;
+      }
+      state.lastStudyDate = today;
+
+      if (rating === "again") {
+        comboCount = 0;
+        state.xp += 2;
+        playTone([220, 196], 0.14);
+      } else {
+        state.correctReviews++;
+        comboCount++;
+        const bonus = comboCount >= 3 ? 15 : 10;
+        state.xp += bonus;
+        playTone([587.33, 880], 0.14);
+      }
+
+      // Update combo badge
+      const comboEl = document.getElementById("combo-badge");
+      if (comboCount >= 3) {
+        comboEl.classList.remove("hidden");
+        comboEl.textContent = `🔥 Combo x${comboCount}`;
+      } else {
+        comboEl.classList.add("hidden");
+      }
+
+      if (state.doneToday === state.settings.dailyGoal) {
+        fireConfetti();
+        showToast("🎉 Xuất sắc! Bạn đã chạm mục tiêu từ vựng hôm nay!");
+      }
+
+      saveState();
+      queueIndex++;
+      prepareCurrentCard();
+    }
+
+    function practiceAhead() {
+      const pool = [...state.cards].sort(() => Math.random() - 0.5).slice(0, 10);
+      studyQueue = pool;
+      queueIndex = 0;
+      prepareCurrentCard();
+    }
+
+    // =========================================================================
+    // 6. TAB 2: 3 BOOKS UNIT-BY-UNIT ROADMAP
+    // =========================================================================
+    function selectBook(bookKey) {
+      selectedBook = bookKey;
+      renderUnitsView();
+    }
+
+    function renderUnitsView() {
+      // Update book cards styling & percentages
+      ["writing", "reading", "speaking"].forEach(b => {
+        const bCards = state.cards.filter(c => c.book === b);
+        const learned = bCards.filter(c => c.srs !== "new").length;
+        const pct = bCards.length ? Math.round((learned / bCards.length) * 100) : 0;
+        document.getElementById(`book-pct-${b}`).textContent = `${pct}% (${learned}/${bCards.length})`;
+        document.getElementById(`book-bar-${b}`).style.width = `${pct}%`;
+
+        const cardEl = document.getElementById(`book-card-${b}`);
+        const active = selectedBook === b;
+        cardEl.className = active
+          ? "book-selector text-left p-4 rounded-2xl border-2 border-indigo-500 bg-white dark:bg-slate-900 shadow-lg transition-all"
+          : "book-selector text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 hover:border-slate-300 dark:hover:border-slate-700 transition-all";
+      });
+
+      const container = document.getElementById("units-list-container");
+      const bookCards = state.cards.filter(c => c.book === selectedBook);
+      const unitNums = [...new Set(bookCards.map(c => c.unit))].sort((a, b) => a - b);
+
+      container.innerHTML = unitNums.map(u => {
+        const uCards = bookCards.filter(c => c.unit === u);
+        const title = uCards[0]?.unitTitle || `Unit ${u}`;
+        const learned = uCards.filter(c => c.srs !== "new").length;
+        const mastered = uCards.filter(c => c.srs === "Mastered").length;
+        const pct = Math.round((learned / uCards.length) * 100);
+
+        const cSpot = uCards.filter(c => c.cat === "Spotlight").length;
+        const cWord = uCards.filter(c => c.cat === "Word-building").length;
+        const cPara = uCards.filter(c => c.cat === "Paraphrase").length;
+        const cModel = uCards.filter(c => c.cat === "Bài mẫu").length;
+
+        return `
+          <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-indigo-500/40 transition shadow-sm">
+            <div class="space-y-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${BOOKS_META[selectedBook].badgeClass}">Unit ${u}</span>
+                <h4 class="font-extrabold text-sm sm:text-base">${title}</h4>
+                ${pct === 100 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-500">✅ Đã nạp SRS</span>' : ''}
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-300">✨ Spotlight (${cSpot})</span>
+                <span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-300">🧱 Word-building (${cWord})</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-300">🔄 Paraphrase (${cPara})</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">📝 Bài mẫu (${cModel})</span>
+              </div>
+              <div class="flex items-center gap-3 pt-1">
+                <div class="flex-1 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full" style="width: ${pct}%"></div>
+                </div>
+                <span class="text-xs font-mono font-bold text-slate-500">${learned}/${uCards.length} thẻ (${mastered} thuộc)</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openUnitModal('${selectedBook}', ${u})" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+                👁️ Xem từ
+              </button>
+              <button onclick="startUnitSession('${selectedBook}', ${u})" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 transition">
+                🚀 Học Unit ${u}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openUnitModal(book, unit) {
+      currentUnitModal = { book, unit, cat: "all" };
+      const uCards = state.cards.filter(c => c.book === book && c.unit === unit);
+      const meta = BOOKS_META[book];
+      const badge = document.getElementById("um-book-badge");
+      badge.className = `px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold border ${meta.badgeClass}`;
+      badge.textContent = meta.name;
+      document.getElementById("um-title").textContent = uCards[0]?.unitTitle || `Unit ${unit}`;
+      document.getElementById("um-study-unit-btn").onclick = () => startUnitSession(book, unit);
+      document.getElementById("unit-modal").classList.remove("hidden");
+      filterUnitModal("all");
+    }
+
+    function closeUnitModal() {
+      document.getElementById("unit-modal").classList.add("hidden");
+    }
+
+    function filterUnitModal(cat) {
+      currentUnitModal.cat = cat;
+      document.querySelectorAll(".um-cat-btn").forEach(btn => {
+        const isMatch = (cat === "all" && btn.textContent.includes("Tất cả")) || btn.textContent.includes(cat);
+        btn.className = isMatch
+          ? "um-cat-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white"
+          : "um-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
+      });
+
+      const list = state.cards.filter(c =>
+        c.book === currentUnitModal.book &&
+        c.unit === currentUnitModal.unit &&
+        (cat === "all" || c.cat === cat)
+      );
+
+      document.getElementById("um-cards-list").innerHTML = list.map(c => {
+        const cs = CAT_STYLES[c.cat] || CAT_STYLES["Spotlight"];
+        const ss = SRS_LEVELS[c.srs] || SRS_LEVELS["new"];
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-extrabold border ${cs.cls}">${cs.icon} ${c.cat}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${ss.color}">${ss.label}</span>
+                  <span class="text-[10px] font-mono text-slate-400">${c.pos}</span>
+                </div>
+                <div class="font-extrabold text-sm sm:text-base text-indigo-600 dark:text-indigo-300 mt-1">${c.term}</div>
+              </div>
+              <button onclick="speakText('${escapeQuotes(c.term)}')" class="p-2 rounded-xl bg-white dark:bg-slate-700 text-xs shadow-sm">🔊</button>
+            </div>
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">🇻🇳 ${c.meaning}</div>
+            <div class="text-xs text-amber-600 dark:text-amber-400">🔄 Paraphrase: ${c.paraphrase}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 italic">"${c.context}"</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 7. TAB 3: SEARCHABLE VAULT & JSON IMPORT/EXPORT
+    // =========================================================================
+    function renderVault() {
+      const q = (document.getElementById("vault-search").value || "").toLowerCase().trim();
+      const catFilter = document.getElementById("vault-cat-filter").value;
+      const statusFilter = document.getElementById("vault-status-filter").value;
+
+      const filtered = state.cards.filter(c => {
+        const matchQ = !q || c.term.toLowerCase().includes(q) || c.meaning.toLowerCase().includes(q) ||
+                       c.paraphrase.toLowerCase().includes(q) || c.unitTitle.toLowerCase().includes(q);
+        const matchCat = catFilter === "all" || c.cat === catFilter;
+        const matchStatus = statusFilter === "all" || c.srs === statusFilter;
+        return matchQ && matchCat && matchStatus;
+      });
+
+      document.getElementById("vault-count-label").textContent = `Hiển thị ${filtered.length} / ${state.cards.length} cụm từ`;
+
+      document.getElementById("vault-list").innerHTML = filtered.slice(0, 80).map(c => {
+        const bm = BOOKS_META[c.book];
+        const cs = CAT_STYLES[c.cat] || CAT_STYLES["Spotlight"];
+        const ss = SRS_LEVELS[c.srs] || SRS_LEVELS["new"];
+        return `
+          <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold border ${bm.badgeClass}">${bm.short} • U${c.unit}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold border ${cs.cls}">${cs.icon} ${c.cat}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${ss.color}">${ss.label}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="speakText('${escapeQuotes(c.term)}')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs" title="Phát âm">🔊</button>
+                ${c.srs === 'new' ? `<button onclick="enrollSingleCard('${c.id}')" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">+ Nạp D1</button>` : ''}
+              </div>
+            </div>
+            <div class="font-extrabold text-base text-indigo-600 dark:text-indigo-300">${c.term}</div>
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">${c.meaning}</div>
+            <div class="text-[11px] text-amber-600 dark:text-amber-400">🔄 ${c.paraphrase}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function enrollSingleCard(id) {
+      const card = state.cards.find(c => c.id === id);
+      if (card) {
+        card.srs = "D1";
+        card.nextReview = todayStr(0);
+        saveState();
+        renderVault();
+        showToast(`✅ Đã nạp "${card.term}" vào lịch ôn hôm nay!`);
+      }
+    }
+
+    function openAddModal() { document.getElementById("add-modal").classList.remove("hidden"); }
+    function closeAddModal() { document.getElementById("add-modal").classList.add("hidden"); }
+
+    function saveNewCard() {
+      const book = document.getElementById("add-book").value;
+      const cat = document.getElementById("add-cat").value;
+      const unit = parseInt(document.getElementById("add-unit").value, 10) || 1;
+      const term = document.getElementById("add-term").value.trim();
+      const meaning = document.getElementById("add-meaning").value.trim();
+      const paraphrase = document.getElementById("add-paraphrase").value.trim() || "—";
+      const context = document.getElementById("add-context").value.trim() || `Example usage of ${term}.`;
+      const example = document.getElementById("add-example").value.trim() || context;
+
+      if (!term || !meaning) {
+        showToast("⚠️ Vui lòng nhập Cụm từ và Nghĩa tiếng Việt!");
+        return;
+      }
+
+      state.cards.unshift({
+        id: `custom_${Date.now()}`,
+        book,
+        unit,
+        unitTitle: `Unit ${unit}: Custom Vocabulary`,
+        cat,
+        term,
+        pos: "Collocation / Phrase",
+        meaning,
+        paraphrase,
+        context,
+        example,
+        srs: "D1",
+        nextReview: todayStr(0),
+        reps: 0,
+        lapses: 0
+      });
+
+      saveState();
+      closeAddModal();
+      renderVault();
+      buildStudyQueue(false);
+      showToast(`🎉 Đã thêm "${term}" vào Mốc D1!`);
+    }
+
+    function openJsonModal() {
+      document.getElementById("json-textarea").value = "";
+      document.getElementById("json-modal").classList.remove("hidden");
+    }
+    function closeJsonModal() { document.getElementById("json-modal").classList.add("hidden"); }
+
+    function exportBackupJson() {
+      document.getElementById("json-textarea").value = JSON.stringify(state, null, 2);
+      showToast("📤 Đã xuất toàn bộ dữ liệu & tiến độ SRS!");
+    }
+
+    function copyJsonBox() {
+      const ta = document.getElementById("json-textarea");
+      ta.select();
+      navigator.clipboard?.writeText(ta.value);
+      showToast("📋 Đã sao chép vào bộ nhớ tạm!");
+    }
+
+    function importJsonData() {
+      const raw = document.getElementById("json-textarea").value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed.cards && Array.isArray(parsed.cards)) {
+          // Full state backup restore
+          state = { ...state, ...parsed };
+          saveState();
+          closeJsonModal();
+          renderVault();
+          buildStudyQueue(true);
+          showToast("✅ Đã khôi phục toàn bộ tiến độ học tập!");
+        } else if (Array.isArray(parsed)) {
+          // Array of new vocab cards exported from Gem
+          let added = 0;
+          parsed.forEach((item, i) => {
+            const term = item.term || item.collocation;
+            const meaning = item.meaning || item.paraphraseOrMeaning;
+            if (term && meaning) {
+              state.cards.unshift({
+                id: `gem_${Date.now()}_${i}`,
+                book: item.book || "writing",
+                unit: item.unit || 1,
+                unitTitle: item.unitTitle || `Unit ${item.unit || 1}: Gem Import`,
+                cat: item.cat || "Spotlight",
+                term,
+                pos: item.pos || item.wordForm || "Collocation",
+                meaning,
+                paraphrase: item.paraphrase || item.paraphraseOrMeaning || "—",
+                context: item.context || item.originalSentence || `Context with ${term}.`,
+                example: item.example || item.userExample || item.originalSentence || `Example with ${term}.`,
+                srs: "D1",
+                nextReview: todayStr(0),
+                reps: 0,
+                lapses: 0
+              });
+              added++;
+            }
+          });
+          saveState();
+          closeJsonModal();
+          renderVault();
+          buildStudyQueue(true);
+          showToast(`🎉 Đã nạp thành công ${added} cụm từ mới từ Gem vào D1!`);
+        }
+      } catch (e) {
+        showToast("❌ Lỗi định dạng JSON! Hãy kiểm tra lại dấu ngoặc.");
+      }
+    }
+
+    // =========================================================================
+    // 8. TAB 4: ANALYTICS & RETENTION STATS
+    // =========================================================================
+    function renderStats() {
+      const total = state.cards.length;
+      const active = state.cards.filter(c => c.srs !== "new").length;
+      const mastered = state.cards.filter(c => c.srs === "Mastered").length;
+      const acc = state.totalReviews ? Math.round((state.correctReviews / state.totalReviews) * 100) : 100;
+
+      document.getElementById("an-total").textContent = total;
+      document.getElementById("an-active").textContent = active;
+      document.getElementById("an-mastered").textContent = mastered;
+      document.getElementById("an-reviews").textContent = state.totalReviews;
+      document.getElementById("an-accuracy").textContent = `Độ chính xác: ${acc}%`;
+
+      const stages = ["new", "D1", "D3", "D7", "D21", "Mastered"];
+      const barColors = {
+        new: "bg-slate-400",
+        D1: "bg-rose-500",
+        D3: "bg-amber-500",
+        D7: "bg-sky-500",
+        D21: "bg-purple-500",
+        Mastered: "bg-emerald-500"
+      };
+
+      document.getElementById("srs-bars-container").innerHTML = stages.map(st => {
+        const count = state.cards.filter(c => c.srs === st).length;
+        const pct = total ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold">
+              <span>${SRS_LEVELS[st].label}</span>
+              <span class="font-mono">${count} thẻ (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${barColors[st]} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetAllProgress() {
+      if (confirm("Bạn có chắc muốn đặt lại toàn bộ tiến độ SRS về ban đầu?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    // =========================================================================
+    // 9. HELPERS & CONFETTI
+    // =========================================================================
+    function normalizeStr(s) {
+      return s.toLowerCase().replace(/[.,!?;:'"()\-]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function highlightTerm(sentence, term) {
+      const cleanTerm = term.split("/")[0].replace(/\(.*?\)/g, "").trim();
+      const words = cleanTerm.split(" ").filter(w => w.length > 2);
+      let out = escapeHtml(sentence);
+      if (out.toLowerCase().includes(cleanTerm.toLowerCase())) {
+        const re = new RegExp(`(${cleanTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, "gi");
+        return out.replace(re, '<span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 font-extrabold">$1</span>');
+      }
+      return out;
+    }
+
+    function maskSentence(sentence, term) {
+      const cleanTerm = term.split("/")[0].replace(/\(.*?\)/g, "").trim();
+      const re = new RegExp(cleanTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), "i");
+      if (re.test(sentence)) {
+        return escapeHtml(sentence).replace(re, '<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-indigo-500/20 border-b-2 border-indigo-500 text-indigo-500 font-mono font-extrabold">[ __________ ]</span>');
+      }
+      return `${escapeHtml(sentence)} <br><span class="inline-block mt-2 px-3 py-0.5 rounded-lg bg-indigo-500/20 border-b-2 border-indigo-500 text-indigo-500 font-mono font-extrabold">→ [ __________ ]</span>`;
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-inner").textContent = msg;
+      el.classList.remove("opacity-0", "-translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add("opacity-0", "-translate-y-2");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#38bdf8"];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        r: 4 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4,
+        vy: 3 + Math.random() * 5
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        frame++;
+        if (frame < 90) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // Keyboard shortcuts for fast desktop study
+    document.addEventListener("keydown", e => {
+      if (currentTab !== "study") return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.code === "Space" && activeCardMode === "flashcard" && !cardFlipped) {
+        e.preventDefault();
+        revealFlashcard();
+      } else if ((cardFlipped || answerChecked) && ["1", "2", "3", "4"].includes(e.key)) {
+        const map = { "1": "again", "2": "hard", "3": "good", "4": "easy" };
+        rateCard(map[e.key]);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
